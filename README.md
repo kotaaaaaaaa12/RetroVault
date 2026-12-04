@@ -14,31 +14,6 @@ package and lockfile versions, diagnostic `appVersion` values, asset query
 versions (including the local ROM reader worker), and the changelog together.
 The EmulatorJS runtime has its own independent version.
 
-Earlier date-based releases were renumbered by the scope of each update.
-The first release is 1.0.0. Feature additions increment the minor number, fixes
-increment the patch, and the Workers/D1/R2 architecture migration starts 2.0.0.
-The changelog retains the original release dates and content.
-
-| Original release | Site version | Original release | Site version |
-| --- | --- | --- | --- |
-| 1 | 1.0.0 | 15 | 2.0.0 |
-| 2 | 1.1.0 | 16 | 2.1.0 |
-| 3 | 1.2.0 | 17 | 2.2.0 |
-| 4 | 1.3.0 | 18 | 2.3.0 |
-| 5 | 1.4.0 | 19 | 2.4.0 |
-| 6 | 1.4.1 | 20 | 2.4.1 |
-| 7 | 1.4.2 | 21 | 2.5.0 |
-| 8 | 1.4.3 | 22 | 2.6.0 |
-| 9 | 1.4.4 | 23 | 2.6.1 |
-| 10 | 1.5.0 | 24 | 2.7.0 |
-| 11 | 1.5.1 | 25 | 2.8.0 |
-| 12 | 1.6.0 | 26 | 2.8.1 |
-| 13 | 1.6.1 | 27 | 2.9.0 |
-| 14 | 1.6.2 | 28 | 2.10.0 |
-
-The version-numbering update is 2.10.1. Original release 1 used `20261028`;
-subsequent date-based IDs ended in the original release number.
-
 ## Deploy from GitHub with Workers Builds
 
 Create a **Workers** project from this repository, not a Pages project.
