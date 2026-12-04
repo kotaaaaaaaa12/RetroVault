@@ -493,7 +493,10 @@ data snapshot, 4 initial Workers) with the renamed 2127 core options
 pinned-core runs. The test serves a pruned mirror of the EmulatorJS
 4.3.0-pre `data/` directory from this site's own static assets under
 `/assets/ejs/4.3.0-pre/data/`, with only the Azahar core package replaced by
-the self-built one. Normal play and every other test condition keep using
+the self-built one. The two binary payloads (the core package and
+`libunrar.wasm`) are stored base64-encoded with a `.b64` suffix because the
+repository is updated through UTF-8-only tooling; `prepare-assets.mjs`
+decodes them back to their real names during the deploy build. Normal play and every other test condition keep using
 the pinned CDN runtime unchanged.
 
 
