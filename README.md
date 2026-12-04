@@ -5,7 +5,7 @@ served by Cloudflare Workers. The default emulator is pinned to **4.3.0-pre**.
 
 ## Site versions
 
-The current Retro Vault release is **2.24.6**. Site releases use
+The current Retro Vault release is **2.24.7**. Site releases use
 `major.minor.patch`: large compatible updates increment the minor (2.22.0 →
 2.23.0), bug fixes and other small updates increment the patch (2.23.1 →
 2.23.2), and an update large enough to break compatibility moves to 3.x.x.
@@ -467,7 +467,7 @@ data snapshot, 4 initial Workers) with the renamed 2127 core options
 `citra_enable_touch_touchscreen`), so results compare directly with the
 pinned-core runs. The test serves a pruned mirror of the EmulatorJS
 4.3.0-pre `data/` directory from this site's own static assets under
-`/assets/ejs/fastinterp-r11/data/`, with only the Azahar core package replaced by
+`/assets/ejs/fastinterp-r12/data/`, with only the Azahar core package replaced by
 the self-built one. The two binary payloads (the core package and
 `libunrar.wasm`) are stored base64-encoded with a `.b64` suffix because the
 repository is updated through UTF-8-only tooling; `prepare-assets.mjs`
