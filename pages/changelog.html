@@ -9,10 +9,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Share+Tech+Mono&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/vault-theme.css?v=2.24.9">
-  <link rel="stylesheet" href="/assets/css/style.css?v=2.24.9">
-  <script src="/assets/js/i18n.js?v=2.24.9" defer></script>
-  <script src="/assets/js/changelog.js?v=2.24.9" defer></script>
+  <link rel="stylesheet" href="/assets/css/vault-theme.css?v=2.24.10">
+  <link rel="stylesheet" href="/assets/css/style.css?v=2.24.10">
+  <script src="/assets/js/i18n.js?v=2.24.10" defer></script>
+  <script src="/assets/js/changelog.js?v=2.24.10" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -34,8 +34,13 @@
     <h1 data-i18n="changelog">Changelog</h1>
     <p class="changelog-intro" data-i18n="changelogIntro">Changes to Retro Vault. These version numbers belong to this site, not EmulatorJS.</p>
 
+    <article class="release" aria-labelledby="release-fastinterp-no-savestate">
+      <div class="release-meta"><span>2.24.10</span><time datetime="2026-12-04">2026-12-04</time><span class="release-latest" data-i18n="latestRelease">Latest</span></div>
+      <h2 id="release-fastinterp-no-savestate" data-i18n="releaseFastInterpNoSavestateTitle">Stop the start-up heap spike in the self-built core</h2>
+      <ul><li data-i18n="releaseFastInterpNoSavestateDetails">The self-built core now reports save states as unsupported on the web build (fastinterp-r14). Its save-state size query previously serialized and compressed the entire emulated system as a trial, which grew the WebAssembly heap by about 1.5GB in one step at game start and killed the page on memory-constrained devices.</li></ul>
+    </article>
     <article class="release" aria-labelledby="release-fastinterp-dyncom-profile">
-      <div class="release-meta"><span>2.24.9</span><time datetime="2026-12-04">2026-12-04</time><span class="release-latest" data-i18n="latestRelease">Latest</span></div>
+      <div class="release-meta"><span>2.24.9</span><time datetime="2026-12-04">2026-12-04</time></div>
       <h2 id="release-fastinterp-dyncom-profile" data-i18n="releaseFastInterpDyncomProfileTitle">Add a DynCom diagnostic condition to the 3DS comparison test</h2>
       <ul><li data-i18n="releaseFastInterpDyncomProfileDetails">The 3DS comparison test gains a diagnostic condition that runs the self-built core with FastInterp disabled (legacy DynCom interpreter) under otherwise identical settings. It bisects the roughly 1.5GB WebAssembly heap growth at game start between the FastInterp engine and the shared system load path.</li></ul>
     </article>
