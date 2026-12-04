@@ -29,12 +29,17 @@
     citra_is_new_3ds: 'Old 3DS',
     citra_enable_touch_touchscreen: 'enabled',
     citra_use_cpu_jit: 'disabled',
-    citra_use_fastinterp: 'enabled'
+    citra_use_fastinterp: 'enabled',
+    // The OpenGL rasterizer crashes inside the web frontend's Emscripten
+    // GL emulation (glEnableVertexAttribArray on an unpopulated client
+    // buffer table), so the self-built core renders with the software
+    // renderer, which performs no GL calls for emulation.
+    citra_graphics_api: 'Software'
   });
   // Versioned path: EmulatorJS and the browser cache core packages by URL,
   // so each self-built core revision gets its own directory (r8, r9, ...)
   // to guarantee a stale cached core is never reused.
-  const fastinterpDataPath = '/assets/ejs/fastinterp-r10/data/';
+  const fastinterpDataPath = '/assets/ejs/fastinterp-r11/data/';
   const profiles = Object.freeze({
     baseline,
     'shader-cache-off': Object.freeze({ ...baseline, citra_use_hw_shader_cache: 'disabled' }),

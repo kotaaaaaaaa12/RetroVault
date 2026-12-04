@@ -9,10 +9,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Share+Tech+Mono&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/vault-theme.css?v=2.24.5">
-  <link rel="stylesheet" href="/assets/css/style.css?v=2.24.5">
-  <script src="/assets/js/i18n.js?v=2.24.5" defer></script>
-  <script src="/assets/js/changelog.js?v=2.24.5" defer></script>
+  <link rel="stylesheet" href="/assets/css/vault-theme.css?v=2.24.6">
+  <link rel="stylesheet" href="/assets/css/style.css?v=2.24.6">
+  <script src="/assets/js/i18n.js?v=2.24.6" defer></script>
+  <script src="/assets/js/changelog.js?v=2.24.6" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -34,8 +34,13 @@
     <h1 data-i18n="changelog">Changelog</h1>
     <p class="changelog-intro" data-i18n="changelogIntro">Changes to Retro Vault. These version numbers belong to this site, not EmulatorJS.</p>
 
+    <article class="release" aria-labelledby="release-fastinterp-sw">
+      <div class="release-meta"><span>2.24.6</span><time datetime="2026-12-04">2026-12-04</time><span class="release-latest" data-i18n="latestRelease">Latest</span></div>
+      <h2 id="release-fastinterp-sw" data-i18n="releaseFastInterpSwTitle">Render with the software renderer in the self-built core</h2>
+      <ul><li data-i18n="releaseFastInterpSwDetails">The FastInterp test condition now uses the software renderer (fastinterp-r11 core build with the software renderer enabled, citra_graphics_api set to Software). The OpenGL rasterizer crashes inside the web frontend's Emscripten GL emulation on its first vertex attribute calls regardless of when the game loads, so emulation rendering no longer uses GL at all; only the finished frame is presented.</li></ul>
+    </article>
     <article class="release" aria-labelledby="release-fastinterp-defer">
-      <div class="release-meta"><span>2.24.5</span><time datetime="2026-12-04">2026-12-04</time><span class="release-latest" data-i18n="latestRelease">Latest</span></div>
+      <div class="release-meta"><span>2.24.5</span><time datetime="2026-12-04">2026-12-04</time></div>
       <h2 id="release-fastinterp-defer" data-i18n="releaseFastInterpDeferTitle">Defer game loading to the first frame in the self-built core</h2>
       <ul><li data-i18n="releaseFastInterpDeferDetails">The self-built core now loads the game on its first retro_run call instead of inside the graphics context reset (fastinterp-r10). In the web frontend the reset can fire before the WebGL context is current in the Emscripten GL layer, which crashed the rasterizer's first GL calls; during retro_run the hardware context is guaranteed current.</li></ul>
     </article>
