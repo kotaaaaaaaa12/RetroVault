@@ -9,10 +9,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Share+Tech+Mono&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/vault-theme.css?v=2.24.4">
-  <link rel="stylesheet" href="/assets/css/style.css?v=2.24.4">
-  <script src="/assets/js/i18n.js?v=2.24.4" defer></script>
-  <script src="/assets/js/changelog.js?v=2.24.4" defer></script>
+  <link rel="stylesheet" href="/assets/css/vault-theme.css?v=2.24.5">
+  <link rel="stylesheet" href="/assets/css/style.css?v=2.24.5">
+  <script src="/assets/js/i18n.js?v=2.24.5" defer></script>
+  <script src="/assets/js/changelog.js?v=2.24.5" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -34,8 +34,13 @@
     <h1 data-i18n="changelog">Changelog</h1>
     <p class="changelog-intro" data-i18n="changelogIntro">Changes to Retro Vault. These version numbers belong to this site, not EmulatorJS.</p>
 
+    <article class="release" aria-labelledby="release-fastinterp-defer">
+      <div class="release-meta"><span>2.24.5</span><time datetime="2026-12-04">2026-12-04</time><span class="release-latest" data-i18n="latestRelease">Latest</span></div>
+      <h2 id="release-fastinterp-defer" data-i18n="releaseFastInterpDeferTitle">Defer game loading to the first frame in the self-built core</h2>
+      <ul><li data-i18n="releaseFastInterpDeferDetails">The self-built core now loads the game on its first retro_run call instead of inside the graphics context reset (fastinterp-r10). In the web frontend the reset can fire before the WebGL context is current in the Emscripten GL layer, which crashed the rasterizer's first GL calls; during retro_run the hardware context is guaranteed current.</li></ul>
+    </article>
     <article class="release" aria-labelledby="release-fastinterp-gles">
-      <div class="release-meta"><span>2.24.4</span><time datetime="2026-12-04">2026-12-04</time><span class="release-latest" data-i18n="latestRelease">Latest</span></div>
+      <div class="release-meta"><span>2.24.4</span><time datetime="2026-12-04">2026-12-04</time></div>
       <h2 id="release-fastinterp-gles" data-i18n="releaseFastInterpGlesTitle">Fix game loading in the self-built FastInterp core</h2>
       <ul><li data-i18n="releaseFastInterpGlesDetails">The self-built core now requests an OpenGL ES 3 context (fastinterp-r9). The upstream libretro frontend only enables its GLES path on Android, so the web build asked the frontend for a desktop OpenGL 4.3 context that WebGL2 cannot provide; the core then silently never loaded the game and RetroArch stayed in its menu. The new build defines the GLES path for web builds as well.</li></ul>
     </article>
