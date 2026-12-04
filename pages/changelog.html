@@ -9,10 +9,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Share+Tech+Mono&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/vault-theme.css?v=2.24.13">
-  <link rel="stylesheet" href="/assets/css/style.css?v=2.24.13">
-  <script src="/assets/js/i18n.js?v=2.24.13" defer></script>
-  <script src="/assets/js/changelog.js?v=2.24.13" defer></script>
+  <link rel="stylesheet" href="/assets/css/vault-theme.css?v=2.24.14">
+  <link rel="stylesheet" href="/assets/css/style.css?v=2.24.14">
+  <script src="/assets/js/i18n.js?v=2.24.14" defer></script>
+  <script src="/assets/js/changelog.js?v=2.24.14" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -34,8 +34,13 @@
     <h1 data-i18n="changelog">Changelog</h1>
     <p class="changelog-intro" data-i18n="changelogIntro">Changes to Retro Vault. These version numbers belong to this site, not EmulatorJS.</p>
 
+    <article class="release" aria-labelledby="release-fastinterp-pthread-stack">
+      <div class="release-meta"><span>2.24.14</span><time datetime="2026-12-05">2026-12-05</time><span class="release-latest" data-i18n="latestRelease">Latest</span></div>
+      <h2 id="release-fastinterp-pthread-stack" data-i18n="releaseFastInterpPthreadStackTitle">Shrink the self-built core's default thread stack</h2>
+      <ul><li data-i18n="releaseFastInterpPthreadStackDetails">The self-built core (fastinterp-r18) sets the default pthread stack size to 4 MB at startup. The frontend's link settings give every thread a 128 MB stack, and the core creates about eight threads (logging, file-system worker, software-renderer pool, texture workers), which accounted for roughly 1 GB of the heap growth that killed the page during game loading. The heap checkpoint beacons from the previous builds localized the growth to exactly those thread creations.</li></ul>
+    </article>
     <article class="release" aria-labelledby="release-fastinterp-gpu-beacons">
-      <div class="release-meta"><span>2.24.13</span><time datetime="2026-12-05">2026-12-05</time><span class="release-latest" data-i18n="latestRelease">Latest</span></div>
+      <div class="release-meta"><span>2.24.13</span><time datetime="2026-12-05">2026-12-05</time></div>
       <h2 id="release-fastinterp-gpu-beacons" data-i18n="releaseFastInterpGpuBeaconsTitle">Add heap beacons inside GPU setup and the first frames</h2>
       <ul><li data-i18n="releaseFastInterpGpuBeaconsDetails">The self-built core (fastinterp-r17) adds heap checkpoint beacons inside graphics setup (before and after the PICA core and the software renderer) and at the first emulated frames. The previous run localized the large heap growth to graphics setup, between the end of service initialization (884 MB) and the completed graphics core (1421 MB).</li></ul>
     </article>

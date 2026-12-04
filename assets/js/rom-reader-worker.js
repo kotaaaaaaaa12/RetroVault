@@ -81,7 +81,7 @@ async function cleanupDisk() {
 }
 async function cacheSetup() {
   try {
-    if (!globalThis.RetroRomCache) importScripts('/assets/js/rom-cache.js?v=2.24.13');
+    if (!globalThis.RetroRomCache) importScripts('/assets/js/rom-cache.js?v=2.24.14');
     cacheKey = await RetroRomCache.key(remoteUrl, remoteTag, remoteSize);
     diskDirectory = await RetroRomCache.directory(true);
   } catch (error) { throw ioError(error.name === 'QuotaExceededError' ? 18 : 17); }
