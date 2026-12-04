@@ -5,7 +5,7 @@ served by Cloudflare Workers. The default emulator is pinned to **4.3.0-pre**.
 
 ## Site versions
 
-The current Retro Vault release is **2.24.14**. Site releases use
+The current Retro Vault release is **2.24.15**. Site releases use
 `major.minor.patch`: large compatible updates increment the minor (2.22.0 →
 2.23.0), bug fixes and other small updates increment the patch (2.23.1 →
 2.23.2), and an update large enough to break compatibility moves to 3.x.x.

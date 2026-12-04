@@ -52,7 +52,13 @@
     // FastInterp disabled so the CPU falls back to the legacy DynCom
     // interpreter. Used to bisect the ~1.5GB heap growth at game start
     // between the FastInterp engine and the shared system load path.
-    'fastinterp-dyncom': Object.freeze({ ...fastinterpBaseline, citra_use_fastinterp: 'disabled' })
+    'fastinterp-dyncom': Object.freeze({ ...fastinterpBaseline, citra_use_fastinterp: 'disabled' }),
+    // Retest of the OpenGL rasterizer on the current self-built core. The
+    // GL path crashed in the frontend's GL emulation on the earlier cores
+    // (r9/r10), but those runs predate the deferred-load change and the
+    // pthread stack fix, and the software renderer tops out around 3 FPS,
+    // so the hardware path is worth one more attempt.
+    'fastinterp-gl': Object.freeze({ ...fastinterpBaseline, citra_graphics_api: 'OpenGL' })
   });
 
   class ThreeDSDiagnostics {
@@ -64,7 +70,7 @@
       const profile = params.get('profile');
       const runId = params.get('run');
       if (!Object.hasOwn(profiles, profile) || !/^[a-f0-9-]{36}$/.test(runId || '')) throw new Error('Invalid 3DS test condition.');
-      return { profile, runId, options: { ...profiles[profile] }, savedData: ['saved-data-readonly', 'worker-pool-4', 'worker-pool-4-frameskip', 'fastinterp', 'fastinterp-dyncom'].includes(profile), workerPool: ['worker-pool-4', 'worker-pool-4-frameskip', 'fastinterp', 'fastinterp-dyncom'].includes(profile) ? 4 : 32, dataPath: ['fastinterp', 'fastinterp-dyncom'].includes(profile) ? fastinterpDataPath : null };
+      return { profile, runId, options: { ...profiles[profile] }, savedData: ['saved-data-readonly', 'worker-pool-4', 'worker-pool-4-frameskip', 'fastinterp', 'fastinterp-dyncom', 'fastinterp-gl'].includes(profile), workerPool: ['worker-pool-4', 'worker-pool-4-frameskip', 'fastinterp', 'fastinterp-dyncom', 'fastinterp-gl'].includes(profile) ? 4 : 32, dataPath: ['fastinterp', 'fastinterp-dyncom', 'fastinterp-gl'].includes(profile) ? fastinterpDataPath : null };
     }
     static parseOptions(value) {
       const result = {};
@@ -80,7 +86,7 @@
     }
     constructor(config) {
       this.config = config;
-      const profileBaseline = ['fastinterp', 'fastinterp-dyncom'].includes(config.profile) ? fastinterpBaseline : baseline;
+      const profileBaseline = ['fastinterp', 'fastinterp-dyncom', 'fastinterp-gl'].includes(config.profile) ? fastinterpBaseline : baseline;
       this.state = { profile: config.profile, runId: config.runId, requestedOptions: config.options,
         actualOptions: {}, optionSource: 'unavailable', stages: [], samples: [], heapChanges: [], settingsChanges: [],
         saveStorage: 'not-mounted', settingsStorage: 'disabled', changedFromBaseline: Object.keys(profileBaseline).filter(key => config.options[key] !== profileBaseline[key]) };
