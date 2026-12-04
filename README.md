@@ -5,7 +5,7 @@ served by Cloudflare Workers. The default emulator is pinned to **4.3.0-pre**.
 
 ## Site versions
 
-The current Retro Vault release is **2.23.2**. Site releases use
+The current Retro Vault release is **2.24.0**. Site releases use
 `major.minor.patch`: large compatible updates increment the minor (2.22.0 →
 2.23.0), bug fixes and other small updates increment the patch (2.23.1 →
 2.23.2), and an update large enough to break compatibility moves to 3.x.x.
@@ -476,6 +476,25 @@ melonDS this works with the existing absolute touch mode. With DeSmuME, set
 `desmume_pointer_type` to `touch` so the core uses absolute pointer input. If
 `coreOptions.desmume_input_rotation` is set to a nonzero value, Retro Vault
 leaves coordinate rotation to the core instead of applying its own mapping.
+
+
+## 3DS FastInterp comparison test (2.24.0)
+
+The private 3DS comparison test gains a `fastinterp` condition that runs a
+self-built Azahar 2127.1 libretro core (built by the separate
+`azahar-fastinterp-build` repository) instead of the pinned EmulatorJS CDN
+core. Azahar 2127 replaced the legacy DynCom interpreter with FastInterp for
+environments without a CPU JIT; FastInterp is selected only when
+`citra_use_cpu_jit` is `disabled` and `citra_use_fastinterp` is `enabled`.
+The condition mirrors `worker-pool-4` (disk shader cache OFF, existing saved
+data snapshot, 4 initial Workers) with the renamed 2127 core options
+(`citra_use_disk_shader_cache`, `citra_use_hw_shader`,
+`citra_enable_touch_touchscreen`), so results compare directly with the
+pinned-core runs. The test serves a pruned mirror of the EmulatorJS
+4.3.0-pre `data/` directory from this site's own static assets under
+`/assets/ejs/4.3.0-pre/data/`, with only the Azahar core package replaced by
+the self-built one. Normal play and every other test condition keep using
+the pinned CDN runtime unchanged.
 
 
 ## Native ROM routing correction (2.12.4)

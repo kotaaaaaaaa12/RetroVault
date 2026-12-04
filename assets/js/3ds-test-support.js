@@ -11,13 +11,35 @@
     citra_is_new_3ds: 'Old 3DS',
     citra_touch_touchscreen: 'enabled'
   });
+  // Self-built Azahar 2127 core (FastInterp). Uses the 2127 core option
+  // names, which differ from the pinned core: citra_use_disk_shader_cache
+  // (was citra_use_hw_shader_cache), citra_use_hw_shader (was
+  // citra_use_hw_shaders), citra_enable_touch_touchscreen (was
+  // citra_touch_touchscreen). FastInterp is only selected when the CPU JIT
+  // is disabled and citra_use_fastinterp is enabled. The condition mirrors
+  // worker-pool-4 (shader cache OFF + existing saved data + 4 initial
+  // Workers) so results stay comparable with the pinned-core runs.
+  const fastinterpBaseline = Object.freeze({
+    citra_resolution_factor: '1',
+    citra_texture_filter: 'none',
+    citra_custom_textures: 'disabled',
+    citra_dump_textures: 'disabled',
+    citra_use_disk_shader_cache: 'disabled',
+    citra_use_hw_shader: 'enabled',
+    citra_is_new_3ds: 'Old 3DS',
+    citra_enable_touch_touchscreen: 'enabled',
+    citra_use_cpu_jit: 'disabled',
+    citra_use_fastinterp: 'enabled'
+  });
+  const fastinterpDataPath = '/assets/ejs/4.3.0-pre/data/';
   const profiles = Object.freeze({
     baseline,
     'shader-cache-off': Object.freeze({ ...baseline, citra_use_hw_shader_cache: 'disabled' }),
     'hardware-shaders-off': Object.freeze({ ...baseline, citra_use_hw_shaders: 'disabled' }),
     'saved-data-readonly': Object.freeze({ ...baseline, citra_use_hw_shader_cache: 'disabled' }),
     'worker-pool-4': Object.freeze({ ...baseline, citra_use_hw_shader_cache: 'disabled' }),
-    'worker-pool-4-frameskip': Object.freeze({ ...baseline, citra_use_hw_shader_cache: 'disabled', citra_render_frameskip: '1', frameskip: '1' })
+    'worker-pool-4-frameskip': Object.freeze({ ...baseline, citra_use_hw_shader_cache: 'disabled', citra_render_frameskip: '1', frameskip: '1' }),
+    fastinterp: fastinterpBaseline
   });
 
   class ThreeDSDiagnostics {
@@ -29,7 +51,7 @@
       const profile = params.get('profile');
       const runId = params.get('run');
       if (!Object.hasOwn(profiles, profile) || !/^[a-f0-9-]{36}$/.test(runId || '')) throw new Error('Invalid 3DS test condition.');
-      return { profile, runId, options: { ...profiles[profile] }, savedData: ['saved-data-readonly', 'worker-pool-4', 'worker-pool-4-frameskip'].includes(profile), workerPool: ['worker-pool-4', 'worker-pool-4-frameskip'].includes(profile) ? 4 : 32 };
+      return { profile, runId, options: { ...profiles[profile] }, savedData: ['saved-data-readonly', 'worker-pool-4', 'worker-pool-4-frameskip', 'fastinterp'].includes(profile), workerPool: ['worker-pool-4', 'worker-pool-4-frameskip', 'fastinterp'].includes(profile) ? 4 : 32, dataPath: profile === 'fastinterp' ? fastinterpDataPath : null };
     }
     static parseOptions(value) {
       const result = {};
@@ -45,9 +67,10 @@
     }
     constructor(config) {
       this.config = config;
+      const profileBaseline = config.profile === 'fastinterp' ? fastinterpBaseline : baseline;
       this.state = { profile: config.profile, runId: config.runId, requestedOptions: config.options,
         actualOptions: {}, optionSource: 'unavailable', stages: [], samples: [], heapChanges: [], settingsChanges: [],
-        saveStorage: 'not-mounted', settingsStorage: 'disabled', changedFromBaseline: Object.keys(baseline).filter(key => config.options[key] !== baseline[key]) };
+        saveStorage: 'not-mounted', settingsStorage: 'disabled', changedFromBaseline: Object.keys(profileBaseline).filter(key => config.options[key] !== profileBaseline[key]) };
       if (config.savedData) this.state.savedSnapshot = { state: 'pending', files: 0, directories: 0, bytes: 0, largestFile: 0 };
       this.state.workers = { requestedInitialPool: config.workerPool, patch: 'pending', probe: 'pending', created: 0,
         terminationRequests: 0, terminationFailures: 0, peakHandles: 0, trackedHandles: 0, errors: 0, events: [], cleanup: 'not-requested' };

@@ -244,7 +244,7 @@ function recordActivity(action, detail = {}) {
 function beginDiagnostics(game, threads, version = game.ejsVersion || DEFAULT_EJS_VERSION) {
   diagnostics = {
     schemaVersion: 1,
-    appVersion: "2.23.2",
+    appVersion: "2.24.0",
     emulatorVersion: version,
     dataPath: resolveDataPath(game),
     game: { id: game.id, title: game.title, core: game.core },
@@ -558,6 +558,8 @@ async function fetchGames() {
 }
 
 function resolveDataPath(game) {
+  if (threeDsTest?.dataPath) return threeDsTest.dataPath;
+
   if (typeof game.dataPath === "string" && /^https:\/\//i.test(game.dataPath)) {
     return game.dataPath.endsWith("/") ? game.dataPath : `${game.dataPath}/`;
   }
@@ -642,7 +644,7 @@ function startEmulator(game, gameUrl, requestedThreads) {
   const dataPath = resolveDataPath(game);
   const loaderVersion = new URL(dataPath).pathname.match(/\/([^/]+)\/data\/$/)?.[1]
     || game.ejsVersion || DEFAULT_EJS_VERSION;
-  if (threeDsTest && (game.core !== '3ds' || !['3ds', 'azahar'].includes(core) || dataPath !== DEFAULT_EJS_DATA_PATH)) {
+  if (threeDsTest && (game.core !== '3ds' || !['3ds', 'azahar'].includes(core) || (dataPath !== DEFAULT_EJS_DATA_PATH && dataPath !== threeDsTest.dataPath))) {
     throw new Error('The comparison requires a library 3DS game using the pinned 4.3.0-pre Azahar runtime.');
   }
   legacyLanguageLoader = /^(?:4\.[0-2](?:\.|$)|stable$)/i.test(loaderVersion);
