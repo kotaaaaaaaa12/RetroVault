@@ -9,10 +9,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Share+Tech+Mono&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/vault-theme.css?v=2.24.2">
-  <link rel="stylesheet" href="/assets/css/style.css?v=2.24.2">
-  <script src="/assets/js/i18n.js?v=2.24.2" defer></script>
-  <script src="/assets/js/changelog.js?v=2.24.2" defer></script>
+  <link rel="stylesheet" href="/assets/css/vault-theme.css?v=2.24.3">
+  <link rel="stylesheet" href="/assets/css/style.css?v=2.24.3">
+  <script src="/assets/js/i18n.js?v=2.24.3" defer></script>
+  <script src="/assets/js/changelog.js?v=2.24.3" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -34,8 +34,13 @@
     <h1 data-i18n="changelog">Changelog</h1>
     <p class="changelog-intro" data-i18n="changelogIntro">Changes to Retro Vault. These version numbers belong to this site, not EmulatorJS.</p>
 
+    <article class="release" aria-labelledby="release-fastinterp-cache">
+      <div class="release-meta"><span>2.24.3</span><time datetime="2026-12-04">2026-12-04</time><span class="release-latest" data-i18n="latestRelease">Latest</span></div>
+      <h2 id="release-fastinterp-cache" data-i18n="releaseFastInterpCacheTitle">Serve the FastInterp runtime from a versioned path</h2>
+      <ul><li data-i18n="releaseFastInterpCacheDetails">The FastInterp test runtime now loads from a per-revision path (fastinterp-r8). EmulatorJS and the browser cache core packages by URL, so the previous shared path could keep serving an older self-built core after an update. Each future core revision gets its own path, which guarantees the test runs the intended build.</li></ul>
+    </article>
     <article class="release" aria-labelledby="release-fastinterp-core-fix">
-      <div class="release-meta"><span>2.24.2</span><time datetime="2026-12-04">2026-12-04</time><span class="release-latest" data-i18n="latestRelease">Latest</span></div>
+      <div class="release-meta"><span>2.24.2</span><time datetime="2026-12-04">2026-12-04</time></div>
       <h2 id="release-fastinterp-core-fix" data-i18n="releaseFastInterpCoreTitle">Update the self-built FastInterp core</h2>
       <ul><li data-i18n="releaseFastInterpCoreDetails">The self-built Azahar core was rebuilt with its bundled TLS library fully linked and the per-instruction timing table FastInterp needs included, so the FastInterp comparison condition can now start games instead of stopping on missing runtime functions. Other conditions and normal play are unchanged.</li></ul>
     </article>
