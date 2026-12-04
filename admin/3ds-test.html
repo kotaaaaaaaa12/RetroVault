@@ -8,14 +8,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Share+Tech+Mono&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/vault-theme.css?v=2.24.15">
-  <link rel="stylesheet" href="/assets/css/admin.css?v=2.24.15">
-  <link rel="stylesheet" href="/assets/css/3ds-test.css?v=2.24.15">
-  <link rel="stylesheet" href="/assets/css/notices.css?v=2.24.15">
-  <script src="/assets/js/i18n.js?v=2.24.15" defer></script>
-  <script src="/assets/js/notices.js?v=2.24.15" defer></script>
-  <script src="/assets/js/3ds-test-support.js?v=2.24.15" defer></script>
-  <script src="/assets/js/3ds-test.js?v=2.24.15" defer></script>
+  <link rel="stylesheet" href="/assets/css/vault-theme.css?v=2.24.16">
+  <link rel="stylesheet" href="/assets/css/admin.css?v=2.24.16">
+  <link rel="stylesheet" href="/assets/css/3ds-test.css?v=2.24.16">
+  <link rel="stylesheet" href="/assets/css/notices.css?v=2.24.16">
+  <script src="/assets/js/i18n.js?v=2.24.16" defer></script>
+  <script src="/assets/js/notices.js?v=2.24.16" defer></script>
+  <script src="/assets/js/3ds-test-support.js?v=2.24.16" defer></script>
+  <script src="/assets/js/3ds-test.js?v=2.24.16" defer></script>
 </head>
 <body>
 <main>
@@ -30,7 +30,7 @@
     <p class="hint" data-i18n="threeDsSaves">Tests use clean native settings and temporary save storage. Existing-saved-data and Worker-pool conditions load a read-only snapshot of normal native saves. Test changes are discarded. Cached ROM downloads can be reused. Internal resolution is 1x.</p>
     <div class="fields">
       <label><span data-i18n="games">Games</span><select id="three-ds-game" disabled></select></label>
-      <label><span data-i18n="threeDsCondition">Condition</span><select id="three-ds-condition"><option value="baseline" data-i18n="threeDsBaseline">Baseline</option><option value="shader-cache-off" data-i18n="threeDsCacheOff">Shader cache OFF</option><option value="hardware-shaders-off" data-i18n="threeDsShadersOff">Hardware shaders OFF</option><option value="saved-data-readonly" data-i18n="threeDsSavedData">Cache OFF + existing saved data (32 initial Workers)</option><option value="worker-pool-4" selected data-i18n="threeDsWorkerPool4">Cache OFF + existing saved data (4 initial Workers)</option><option value="worker-pool-4-frameskip" data-i18n="threeDsWorkerPool4Frameskip">Cache OFF + existing saved data (4 initial Workers + Frameskip 1)</option><option value="fastinterp" data-i18n="threeDsFastInterp">FastInterp core + Cache OFF + existing saved data (4 initial Workers)</option><option value="fastinterp-dyncom" data-i18n="threeDsFastInterpDyncom">Self-built core (DynCom CPU) + Cache OFF + existing saved data (4 initial Workers)</option></select></label>
+      <label><span data-i18n="threeDsCondition">Condition</span><select id="three-ds-condition"><option value="baseline" data-i18n="threeDsBaseline">Baseline</option><option value="shader-cache-off" data-i18n="threeDsCacheOff">Shader cache OFF</option><option value="hardware-shaders-off" data-i18n="threeDsShadersOff">Hardware shaders OFF</option><option value="saved-data-readonly" data-i18n="threeDsSavedData">Cache OFF + existing saved data (32 initial Workers)</option><option value="worker-pool-4" selected data-i18n="threeDsWorkerPool4">Cache OFF + existing saved data (4 initial Workers)</option><option value="worker-pool-4-frameskip" data-i18n="threeDsWorkerPool4Frameskip">Cache OFF + existing saved data (4 initial Workers + Frameskip 1)</option><option value="fastinterp" data-i18n="threeDsFastInterp">FastInterp core + Cache OFF + existing saved data (4 initial Workers)</option><option value="fastinterp-dyncom" data-i18n="threeDsFastInterpDyncom">Self-built core (DynCom CPU) + Cache OFF + existing saved data (4 initial Workers)</option><option value="fastinterp-gl" data-i18n="threeDsFastInterpGl">Self-built core (FastInterp + OpenGL) + Cache OFF + existing saved data (4 initial Workers)</option></select></label>
     </div>
     <p class="hint" data-i18n="threeDsWorkerHelp">Compare 4 initial Workers against 32 with the same core options and read-only saved data. Threads stay enabled and additional Workers may be created. Termination requests do not prove memory release.</p>
     <p class="hint" data-i18n="threeDsConditionsHelp">Shader cache OFF changes citra_use_hw_shader_cache only. Hardware shaders OFF changes citra_use_hw_shaders only and may be slower. Both comparisons use the same clean baseline, not the preceding test's settings.</p>
