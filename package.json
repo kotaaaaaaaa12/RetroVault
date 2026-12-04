@@ -1,6 +1,6 @@
 {
   "name": "retrovault",
-  "version": "2.24.7",
+  "version": "2.24.8",
   "private": true,
   "type": "module",
   "scripts": {
