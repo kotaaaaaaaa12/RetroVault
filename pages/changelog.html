@@ -9,10 +9,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Share+Tech+Mono&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/vault-theme.css?v=2.24.12">
-  <link rel="stylesheet" href="/assets/css/style.css?v=2.24.12">
-  <script src="/assets/js/i18n.js?v=2.24.12" defer></script>
-  <script src="/assets/js/changelog.js?v=2.24.12" defer></script>
+  <link rel="stylesheet" href="/assets/css/vault-theme.css?v=2.24.13">
+  <link rel="stylesheet" href="/assets/css/style.css?v=2.24.13">
+  <script src="/assets/js/i18n.js?v=2.24.13" defer></script>
+  <script src="/assets/js/changelog.js?v=2.24.13" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -34,8 +34,13 @@
     <h1 data-i18n="changelog">Changelog</h1>
     <p class="changelog-intro" data-i18n="changelogIntro">Changes to Retro Vault. These version numbers belong to this site, not EmulatorJS.</p>
 
+    <article class="release" aria-labelledby="release-fastinterp-gpu-beacons">
+      <div class="release-meta"><span>2.24.13</span><time datetime="2026-12-05">2026-12-05</time><span class="release-latest" data-i18n="latestRelease">Latest</span></div>
+      <h2 id="release-fastinterp-gpu-beacons" data-i18n="releaseFastInterpGpuBeaconsTitle">Add heap beacons inside GPU setup and the first frames</h2>
+      <ul><li data-i18n="releaseFastInterpGpuBeaconsDetails">The self-built core (fastinterp-r17) adds heap checkpoint beacons inside graphics setup (before and after the PICA core and the software renderer) and at the first emulated frames. The previous run localized the large heap growth to graphics setup, between the end of service initialization (884 MB) and the completed graphics core (1421 MB).</li></ul>
+    </article>
     <article class="release" aria-labelledby="release-fastinterp-heap-beacons">
-      <div class="release-meta"><span>2.24.12</span><time datetime="2026-12-04">2026-12-04</time><span class="release-latest" data-i18n="latestRelease">Latest</span></div>
+      <div class="release-meta"><span>2.24.12</span><time datetime="2026-12-04">2026-12-04</time></div>
       <h2 id="release-fastinterp-heap-beacons" data-i18n="releaseFastInterpHeapBeaconsTitle">Report heap checkpoints as request beacons</h2>
       <ul><li data-i18n="releaseFastInterpHeapBeaconsDetails">The self-built core (fastinterp-r16) now reports each load-stage heap checkpoint as a lightweight request beacon captured in the comparison test's request log, instead of pausing at each stage. The pauses in the previous build starved the page's own timers, so the diagnostics could not observe the stages between load start and the heap spike.</li></ul>
     </article>
