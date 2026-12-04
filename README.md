@@ -496,7 +496,8 @@ pinned-core runs. The test serves a pruned mirror of the EmulatorJS
 the self-built one. The two binary payloads (the core package and
 `libunrar.wasm`) are stored base64-encoded with a `.b64` suffix because the
 repository is updated through UTF-8-only tooling; `prepare-assets.mjs`
-decodes them back to their real names during the deploy build. Normal play and every other test condition keep using
+joins and decodes them (large payloads are split into numbered `.b64.NNN`
+parts) back to their real names during the deploy build. Normal play and every other test condition keep using
 the pinned CDN runtime unchanged.
 
 
