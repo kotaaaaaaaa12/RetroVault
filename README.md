@@ -1,6 +1,6 @@
 # Retro Vault
 
-[日本語](README.ja.md)
+**English** | [日本語](README.ja.md)
 
 A public EmulatorJS library with browser saves and password-protected management,
 served by Cloudflare Workers. The default emulator is pinned to **4.3.0-pre**.

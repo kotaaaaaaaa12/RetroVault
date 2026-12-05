@@ -1,6 +1,6 @@
 # Retro Vault
 
-[English](README.md)
+[English](README.md) | **日本語**
 
 ブラウザセーブとパスワード保護された管理機能を備えた公開 EmulatorJS ライブラリで、
 Cloudflare Workers で配信されます。デフォルトのエミュレータは **4.3.0-pre** に固定されています。
