@@ -65,7 +65,7 @@ Unicode と記号が使えます；前後のスペースも意味を持ちます
 シークレットを読むのは Worker だけです。ブラウザは入力されたパスワードを HTTPS で送信し、
 認証レスポンスが設定済みパスワードを返すことは決してありません。
 
-このログインが必要なのは `/admin/`、その管理 API、NES 比較テストだけです。
+このログインが必要なのは `/admin/`、その管理 API、NES と 3DS の比較テストだけです。
 ゲームライブラリとプレイヤーは、管理者パスワードが未設定の段階でも、サインインなしで開けます。
 ログインセッションは最大 12 時間です。セッションは Secure、HttpOnly、SameSite=Strict の
 Cookie を使い、書き込み API にはセッション CSRF トークンと同一オリジンリクエストが必要です。
@@ -106,6 +106,8 @@ npx wrangler deploy
   システムとコアの選択、下書きとゴミ箱の管理、JSON のインポート/エクスポート。
 - `/admin/core-test.html`：認証が必要な NES リリース比較。管理画面からリンクされています。
   旧 `/pages/core-test.html` ルートはログイン後にここへリダイレクトします。
+- `/admin/3ds-test.html` と `/admin/3ds-player.html`：認証が必要な 3DS 比較テスト
+  （自前ビルドの FastInterp コアを含む、コアと設定プロファイルの比較）。管理画面からリンクされています。
 - `/pages/changelog.html`：リリース履歴と EmulatorJS 公式クレジット。
 - `/api/games`：表示可能なゲームの公開互換 JSON リスト。下書きとゴミ箱は除外されます。
 - `/data/roms/…`、`/data/thumbs/…`、`/data/bios/…`：公開済みゲームで使われるファイルの

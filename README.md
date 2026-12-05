@@ -66,7 +66,8 @@ Do not put the password in `wrangler.jsonc`, GitHub, or public JavaScript.
 Only the Worker reads the secret. The browser submits the entered password over
 HTTPS; authentication responses never return the configured password.
 
-Only `/admin/`, its management APIs, and the NES comparison test require this
+Only `/admin/`, its management APIs, and the NES and 3DS comparison tests
+require this
 login. The game library and player open without signing in, including before an
 administrator password is configured. The login session lasts up to
 12 hours. Sessions use Secure, HttpOnly, SameSite=Strict cookies; write APIs require
@@ -110,6 +111,9 @@ The dry run verifies build and bundling; it does not deploy to your account.
   select a system and core, manage drafts and trash, import/export JSON.
 - `/admin/core-test.html`: authenticated NES release comparison, linked from
   management. The old `/pages/core-test.html` route redirects here after login.
+- `/admin/3ds-test.html` and `/admin/3ds-player.html`: authenticated 3DS
+  comparison test (core and settings profiles, including the self-built
+  FastInterp core), linked from management.
 - `/pages/changelog.html`: release history and official EmulatorJS credit.
 - `/api/games`: public compatible JSON list of visible games; drafts and trash are excluded.
 - `/data/roms/…`, `/data/thumbs/…`, `/data/bios/…`: public reads for files used by
