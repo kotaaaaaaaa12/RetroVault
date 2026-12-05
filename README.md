@@ -13,7 +13,8 @@ The current Retro Vault release is **2.24.18**. Site releases use
 2.23.2), and an update large enough to break compatibility moves to 3.x.x.
 Update `version.txt`, the root
 package and lockfile versions, diagnostic `appVersion` values, asset query
-versions (including the local ROM reader worker), and the changelog together.
+versions (including the local ROM reader worker), the changelog, and the
+current-release lines in `README.md` and `README.ja.md` together.
 The EmulatorJS runtime has its own independent version.
 
 ## Deploy from GitHub with Workers Builds
@@ -115,6 +116,8 @@ The dry run verifies build and bundling; it does not deploy to your account.
   comparison test (core and settings profiles, including the self-built
   FastInterp core), linked from management.
 - `/pages/changelog.html`: release history and official EmulatorJS credit.
+- `/pages/downloads.html`: device downloads; manage the ROM copies stored
+  on this device, linked from the library header.
 - `/api/games`: public compatible JSON list of visible games; drafts and trash are excluded.
 - `/data/roms/…`, `/data/thumbs/…`, `/data/bios/…`: public reads for files used by
   published games. Other completed files require an administrator session.

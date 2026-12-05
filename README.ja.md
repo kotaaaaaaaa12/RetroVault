@@ -12,7 +12,8 @@ Cloudflare Workers で配信されます。デフォルトのエミュレータ�
 2.23.0）、バグ修正や小さい更新でパッチを上げ（2.23.1 → 2.23.2）、
 互換性を壊すほど大きな更新では 3.x.x に移行します。
 `version.txt`、ルートの package と lockfile のバージョン、診断の `appVersion` 値、
-アセットのクエリバージョン（ローカル ROM リーダーワーカーを含む）、変更履歴を
+アセットのクエリバージョン（ローカル ROM リーダーワーカーを含む）、変更履歴、
+`README.md` と `README.ja.md` の現在のリリース行を
 一緒に更新してください。EmulatorJS ランタイムには独立した独自のバージョンがあります。
 
 ## Workers Builds で GitHub からデプロイ
@@ -109,6 +110,8 @@ npx wrangler deploy
 - `/admin/3ds-test.html` と `/admin/3ds-player.html`：認証が必要な 3DS 比較テスト
   （自前ビルドの FastInterp コアを含む、コアと設定プロファイルの比較）。管理画面からリンクされています。
 - `/pages/changelog.html`：リリース履歴と EmulatorJS 公式クレジット。
+- `/pages/downloads.html`：端末のダウンロード。この端末に保存された ROM コピーを
+  管理します。ライブラリのヘッダーからリンクされています。
 - `/api/games`：表示可能なゲームの公開互換 JSON リスト。下書きとゴミ箱は除外されます。
 - `/data/roms/…`、`/data/thumbs/…`、`/data/bios/…`：公開済みゲームで使われるファイルの
   公開読み取り。その他の完了済みファイルは管理者セッションが必要です。
