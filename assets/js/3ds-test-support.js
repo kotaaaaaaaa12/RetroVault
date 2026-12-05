@@ -30,10 +30,8 @@
     citra_enable_touch_touchscreen: 'enabled',
     citra_use_cpu_jit: 'disabled',
     citra_use_fastinterp: 'enabled',
-    // The OpenGL rasterizer crashes inside the web frontend's Emscripten
-    // GL emulation (glEnableVertexAttribArray on an unpopulated client
-    // buffer table), so the self-built core renders with the software
-    // renderer, which performs no GL calls for emulation.
+    // Software renderer by default; the fastinterp-gl conditions below
+    // switch the same core to the OpenGL renderer (WebGL2 port).
     citra_graphics_api: 'Software'
   });
   // Versioned path: EmulatorJS and the browser cache core packages by URL,
