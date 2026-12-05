@@ -62,7 +62,9 @@
     // work per frame; if FPS climbs toward 60 the bottleneck is the
     // emulated CPU, and audio returns toward real-time speed.
     'fastinterp-gl-cpu50': Object.freeze({ ...fastinterpBaseline, citra_graphics_api: 'OpenGL', citra_cpu_clock_percentage: '50' }),
-    'fastinterp-gl-cpu25': Object.freeze({ ...fastinterpBaseline, citra_graphics_api: 'OpenGL', citra_cpu_clock_percentage: '25' })
+    'fastinterp-gl-cpu25': Object.freeze({ ...fastinterpBaseline, citra_graphics_api: 'OpenGL', citra_cpu_clock_percentage: '25' }),
+    // CPU 50% plus accurate shader multiplication off (fragment cost).
+    'fastinterp-gl-cpu50-nomul': Object.freeze({ ...fastinterpBaseline, citra_graphics_api: 'OpenGL', citra_cpu_clock_percentage: '50', citra_shaders_accurate_mul: 'disabled' })
   });
 
   class ThreeDSDiagnostics {
@@ -74,7 +76,7 @@
       const profile = params.get('profile');
       const runId = params.get('run');
       if (!Object.hasOwn(profiles, profile) || !/^[a-f0-9-]{36}$/.test(runId || '')) throw new Error('Invalid 3DS test condition.');
-      return { profile, runId, options: { ...profiles[profile] }, savedData: ['saved-data-readonly', 'worker-pool-4', 'worker-pool-4-frameskip', 'fastinterp', 'fastinterp-dyncom', 'fastinterp-gl', 'fastinterp-gl-cpu50', 'fastinterp-gl-cpu25'].includes(profile), workerPool: ['worker-pool-4', 'worker-pool-4-frameskip', 'fastinterp', 'fastinterp-dyncom', 'fastinterp-gl', 'fastinterp-gl-cpu50', 'fastinterp-gl-cpu25'].includes(profile) ? 4 : 32, dataPath: ['fastinterp', 'fastinterp-dyncom', 'fastinterp-gl', 'fastinterp-gl-cpu50', 'fastinterp-gl-cpu25'].includes(profile) ? fastinterpDataPath : null };
+      return { profile, runId, options: { ...profiles[profile] }, savedData: ['saved-data-readonly', 'worker-pool-4', 'worker-pool-4-frameskip', 'fastinterp', 'fastinterp-dyncom', 'fastinterp-gl', 'fastinterp-gl-cpu50', 'fastinterp-gl-cpu25', 'fastinterp-gl-cpu50-nomul'].includes(profile), workerPool: ['worker-pool-4', 'worker-pool-4-frameskip', 'fastinterp', 'fastinterp-dyncom', 'fastinterp-gl', 'fastinterp-gl-cpu50', 'fastinterp-gl-cpu25', 'fastinterp-gl-cpu50-nomul'].includes(profile) ? 4 : 32, dataPath: ['fastinterp', 'fastinterp-dyncom', 'fastinterp-gl', 'fastinterp-gl-cpu50', 'fastinterp-gl-cpu25', 'fastinterp-gl-cpu50-nomul'].includes(profile) ? fastinterpDataPath : null };
     }
     static parseOptions(value) {
       const result = {};
@@ -90,7 +92,7 @@
     }
     constructor(config) {
       this.config = config;
-      const profileBaseline = ['fastinterp', 'fastinterp-dyncom', 'fastinterp-gl', 'fastinterp-gl-cpu50', 'fastinterp-gl-cpu25'].includes(config.profile) ? fastinterpBaseline : baseline;
+      const profileBaseline = ['fastinterp', 'fastinterp-dyncom', 'fastinterp-gl', 'fastinterp-gl-cpu50', 'fastinterp-gl-cpu25', 'fastinterp-gl-cpu50-nomul'].includes(config.profile) ? fastinterpBaseline : baseline;
       this.state = { profile: config.profile, runId: config.runId, requestedOptions: config.options,
         actualOptions: {}, optionSource: 'unavailable', stages: [], samples: [], heapChanges: [], settingsChanges: [],
         saveStorage: 'not-mounted', settingsStorage: 'disabled', changedFromBaseline: Object.keys(profileBaseline).filter(key => config.options[key] !== profileBaseline[key]) };
