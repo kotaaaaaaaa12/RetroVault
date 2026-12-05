@@ -6,7 +6,7 @@
   const element = id => document.getElementById('three-ds-' + id);
   const key = 'retro-vault-3ds-comparison-v1';
   const profiles = window.Retro3DSDiagnostics.profiles;
-  const profileKeys = { baseline: 'threeDsBaseline', 'shader-cache-off': 'threeDsCacheOff', 'hardware-shaders-off': 'threeDsShadersOff', 'saved-data-readonly': 'threeDsSavedData', 'worker-pool-4': 'threeDsWorkerPool4', 'worker-pool-4-frameskip': 'threeDsWorkerPool4Frameskip', fastinterp: 'threeDsFastInterp', 'fastinterp-dyncom': 'threeDsFastInterpDyncom', 'fastinterp-gl': 'threeDsFastInterpGl' };
+  const profileKeys = { baseline: 'threeDsBaseline', 'shader-cache-off': 'threeDsCacheOff', 'hardware-shaders-off': 'threeDsShadersOff', 'saved-data-readonly': 'threeDsSavedData', 'worker-pool-4': 'threeDsWorkerPool4', 'worker-pool-4-frameskip': 'threeDsWorkerPool4Frameskip', fastinterp: 'threeDsFastInterp', 'fastinterp-dyncom': 'threeDsFastInterpDyncom', 'fastinterp-gl': 'threeDsFastInterpGl', 'fastinterp-gl-cpu50': 'threeDsFastInterpGlCpu50', 'fastinterp-gl-cpu25': 'threeDsFastInterpGlCpu25' };
   const outcomes = ['active', 'stopped', 'interrupted', 'error', 'played', 'screen-blank', 'page-reloaded'];
   const outcomeKeys = { active: 'threeDsActive', stopped: 'threeDsStopped', interrupted: 'threeDsInterrupted', error: 'threeDsError', played: 'threeDsPlayed', 'screen-blank': 'threeDsBlank', 'page-reloaded': 'threeDsReloaded' };
   const phaseKeys = { loading: 'threeDsPhaseLoading', 'waiting-for-start': 'threeDsPhaseWaiting', 'loading-core': 'threeDsPhaseCore', 'initializing-core': 'threeDsPhaseInitializing', 'preparing-files': 'threeDsPhaseFiles', 'loading-rom': 'threeDsPhaseRom', 'starting-game': 'threeDsPhaseStarting', running: 'threeDsPhaseRunning', error: 'threeDsError', closing: 'threeDsPhaseClosing', closed: 'threeDsPhaseClosed', background: 'threeDsPhaseBackground' };
@@ -170,7 +170,7 @@
   });
   element('download').addEventListener('click', () => {
     if (!runs.length) return;
-    const report = { schemaVersion: 1, appVersion: '2.24.26', mode: '3ds-comparison', exportedAt: new Date().toISOString(), memoryScope: 'Core WebAssembly region only; not total resident RAM or GPU use.', runs };
+    const report = { schemaVersion: 1, appVersion: '2.24.27', mode: '3ds-comparison', exportedAt: new Date().toISOString(), memoryScope: 'Core WebAssembly region only; not total resident RAM or GPU use.', runs };
     const url = URL.createObjectURL(new Blob([JSON.stringify(report, null, 2)], { type: 'application/json' }));
     const link = node('a'); link.href = url; link.download = 'retro-vault-3ds-comparison.json'; document.body.append(link); link.click(); link.remove();
     setTimeout(() => URL.revokeObjectURL(url), 1000); element('download').blur();

@@ -9,10 +9,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Share+Tech+Mono&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/vault-theme.css?v=2.24.26">
-  <link rel="stylesheet" href="/assets/css/style.css?v=2.24.26">
-  <script src="/assets/js/i18n.js?v=2.24.26" defer></script>
-  <script src="/assets/js/changelog.js?v=2.24.26" defer></script>
+  <link rel="stylesheet" href="/assets/css/vault-theme.css?v=2.24.27">
+  <link rel="stylesheet" href="/assets/css/style.css?v=2.24.27">
+  <script src="/assets/js/i18n.js?v=2.24.27" defer></script>
+  <script src="/assets/js/changelog.js?v=2.24.27" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -34,8 +34,13 @@
     <h1 data-i18n="changelog">Changelog</h1>
     <p class="changelog-intro" data-i18n="changelogIntro">Changes to Retro Vault. These version numbers belong to this site, not EmulatorJS.</p>
 
+    <article class="release" aria-labelledby="release-fastinterp-gl-cpu-clock">
+      <div class="release-meta"><span>2.24.27</span><time datetime="2026-12-06">2026-12-06</time><span class="release-latest" data-i18n="latestRelease">Latest</span></div>
+      <h2 id="release-fastinterp-gl-cpu-clock" data-i18n="releaseFastInterpGlCpuClockTitle">Add CPU-clock test conditions for the GL core</h2>
+      <ul><li data-i18n="releaseFastInterpGlCpuClockDetails">fastinterp-r28 runs the Youkai Watch intro at 27-38 FPS, but at about half of the 3DS 60 FPS the game and its audio run in slow motion. Two new 3DS comparison conditions run the same core with the emulated CPU clock at 50% and 25%: less host work per frame should push FPS toward 60 and audio back toward real-time speed if the emulated CPU is the bottleneck.</li></ul>
+    </article>
     <article class="release" aria-labelledby="release-fastinterp-gl-port-10">
-      <div class="release-meta"><span>2.24.26</span><time datetime="2026-12-06">2026-12-06</time><span class="release-latest" data-i18n="latestRelease">Latest</span></div>
+      <div class="release-meta"><span>2.24.26</span><time datetime="2026-12-06">2026-12-06</time></div>
       <h2 id="release-fastinterp-gl-port-10" data-i18n="releaseFastInterpGlPort10Title">Cache blit uniform locations (GL port, stage 10)</h2>
       <ul><li data-i18n="releaseFastInterpGlPort10Details">fastinterp-r27 removed the triangular garbage but FPS fell back to about 15 in the same intro: blit-helper uniforms were resolved by name on every blit, with a location lookup, a current-program query and two program switches per uniform. The self-built core (fastinterp-r28) caches the locations per program and skips a set entirely when the value is unchanged, which is the common case for the same surface every frame.</li></ul>
     </article>
