@@ -9,10 +9,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Share+Tech+Mono&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/vault-theme.css?v=2.24.20">
-  <link rel="stylesheet" href="/assets/css/style.css?v=2.24.20">
-  <script src="/assets/js/i18n.js?v=2.24.20" defer></script>
-  <script src="/assets/js/changelog.js?v=2.24.20" defer></script>
+  <link rel="stylesheet" href="/assets/css/vault-theme.css?v=2.24.21">
+  <link rel="stylesheet" href="/assets/css/style.css?v=2.24.21">
+  <script src="/assets/js/i18n.js?v=2.24.21" defer></script>
+  <script src="/assets/js/changelog.js?v=2.24.21" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -34,8 +34,13 @@
     <h1 data-i18n="changelog">Changelog</h1>
     <p class="changelog-intro" data-i18n="changelogIntro">Changes to Retro Vault. These version numbers belong to this site, not EmulatorJS.</p>
 
+    <article class="release" aria-labelledby="release-fastinterp-gl-port-5">
+      <div class="release-meta"><span>2.24.21</span><time datetime="2026-12-05">2026-12-05</time><span class="release-latest" data-i18n="latestRelease">Latest</span></div>
+      <h2 id="release-fastinterp-gl-port-5" data-i18n="releaseFastInterpGlPort5Title">Guard ES 3.1+ GL entry points (GL port, round 5)</h2>
+      <ul><li data-i18n="releaseFastInterpGlPort5Details">The fastinterp-gl run of fastinterp-r22 passed renderer construction, loaded the game and ran frames, then trapped in OpenGLState::Apply on glBindImageTexture when the game set shadow texture state; the shader-failure beacons also showed the fullscreen-triangle helper vertex shader failing on its gl_PerVertex redeclaration. The self-built core (fastinterp-r23) strips gl_PerVertex blocks in its shader rewrite, skips glBindImageTexture, rebases indices instead of using base-vertex draws, and guards the remaining ES 3.1+/desktop-only entry points in the texture paths (copies, clears and downloads are skipped for now, so some texture content may be stale). Shader failure beacons now carry the shader name.</li></ul>
+    </article>
     <article class="release" aria-labelledby="release-fastinterp-gl-port-4">
-      <div class="release-meta"><span>2.24.20</span><time datetime="2026-12-05">2026-12-05</time><span class="release-latest" data-i18n="latestRelease">Latest</span></div>
+      <div class="release-meta"><span>2.24.20</span><time datetime="2026-12-05">2026-12-05</time></div>
       <h2 id="release-fastinterp-gl-port-4" data-i18n="releaseFastInterpGlPort4Title">Fix WebGL2 shader-source issues (GL port, round 4)</h2>
       <ul><li data-i18n="releaseFastInterpGlPort4Details">The fastinterp-gl run of fastinterp-r21 got past surface allocation and died in InitOpenGLObjects: the present program failed to compile, leaving attrib_position at -1 for glVertexAttribPointer. GLSL ES 3.00 forbids layout(location) on varyings and has no default fragment precision, both of which the helper shaders rely on, and the generated fragment shader declares default precisions for samplerBuffer/uimage2D. The self-built core (fastinterp-r22) strips varying locations in its shader rewrite, retargets those precision lines, and adds default fragment precisions; shader compile/link failures now also beacon into the diagnostics export.</li></ul>
     </article>
