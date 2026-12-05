@@ -9,10 +9,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Share+Tech+Mono&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/vault-theme.css?v=2.24.17">
-  <link rel="stylesheet" href="/assets/css/style.css?v=2.24.17">
-  <script src="/assets/js/i18n.js?v=2.24.17" defer></script>
-  <script src="/assets/js/changelog.js?v=2.24.17" defer></script>
+  <link rel="stylesheet" href="/assets/css/vault-theme.css?v=2.24.18">
+  <link rel="stylesheet" href="/assets/css/style.css?v=2.24.18">
+  <script src="/assets/js/i18n.js?v=2.24.18" defer></script>
+  <script src="/assets/js/changelog.js?v=2.24.18" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -34,8 +34,13 @@
     <h1 data-i18n="changelog">Changelog</h1>
     <p class="changelog-intro" data-i18n="changelogIntro">Changes to Retro Vault. These version numbers belong to this site, not EmulatorJS.</p>
 
+    <article class="release" aria-labelledby="release-fastinterp-gl-port-2">
+      <div class="release-meta"><span>2.24.18</span><time datetime="2026-12-05">2026-12-05</time><span class="release-latest" data-i18n="latestRelease">Latest</span></div>
+      <h2 id="release-fastinterp-gl-port-2" data-i18n="releaseFastInterpGlPort2Title">Remove ES 3.1-only GL calls from the WebGL2 path (GL port, round 2)</h2>
+      <ul><li data-i18n="releaseFastInterpGlPort2Details">The first fastinterp-gl run of fastinterp-r19 trapped inside OpenGL renderer construction (call_indirect signature mismatch): the rasterizer constructor enables sample shading and the texture blit helper sets uniforms with glProgramUniform, both OpenGL ES 3.1 entry points that do not exist in WebGL2, so their loaded function pointers are invalid. The self-built core (fastinterp-r20) skips sample shading on Emscripten, sets blit uniforms by binding the program and using glUniform, and the shader rewrite now also strips layout(location) qualifiers from uniform declarations (an ES 3.10 feature the helper shaders use).</li></ul>
+    </article>
     <article class="release" aria-labelledby="release-fastinterp-gl-port">
-      <div class="release-meta"><span>2.24.17</span><time datetime="2026-12-05">2026-12-05</time><span class="release-latest" data-i18n="latestRelease">Latest</span></div>
+      <div class="release-meta"><span>2.24.17</span><time datetime="2026-12-05">2026-12-05</time></div>
       <h2 id="release-fastinterp-gl-port" data-i18n="releaseFastInterpGlPortTitle">Port the self-built core's OpenGL renderer to WebGL2 (stage 1)</h2>
       <ul><li data-i18n="releaseFastInterpGlPortDetails">The self-built core (fastinterp-r19) rewrites its generated shaders for GLSL ES 3.00 at load time: the ES 3.20 version header and layout binding qualifiers are removed, bindings are assigned from the API side after linking, the PICA lookup tables move from texture buffers to regular 2D textures with staged uploads, geometry shaders are bypassed, and the mouse tracker's attribute setup is guarded. This is the first stage of making the OpenGL renderer work in WebGL2, and the fastinterp-gl condition now tests it.</li></ul>
     </article>
