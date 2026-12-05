@@ -9,10 +9,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Share+Tech+Mono&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/vault-theme.css?v=2.24.23">
-  <link rel="stylesheet" href="/assets/css/style.css?v=2.24.23">
-  <script src="/assets/js/i18n.js?v=2.24.23" defer></script>
-  <script src="/assets/js/changelog.js?v=2.24.23" defer></script>
+  <link rel="stylesheet" href="/assets/css/vault-theme.css?v=2.24.24">
+  <link rel="stylesheet" href="/assets/css/style.css?v=2.24.24">
+  <script src="/assets/js/i18n.js?v=2.24.24" defer></script>
+  <script src="/assets/js/changelog.js?v=2.24.24" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -34,39 +34,44 @@
     <h1 data-i18n="changelog">Changelog</h1>
     <p class="changelog-intro" data-i18n="changelogIntro">Changes to Retro Vault. These version numbers belong to this site, not EmulatorJS.</p>
 
+    <article class="release" aria-labelledby="release-fastinterp-gl-port-8">
+      <div class="release-meta"><span>2.24.24</span><time datetime="2026-12-05">2026-12-05</time><span class="release-latest" data-i18n="latestRelease">Latest</span></div>
+      <h2 id="release-fastinterp-gl-port-8" data-i18n="releaseFastInterpGlPort8Title">Trim GL memory footprint (GL port, stage 8)</h2>
+      <ul><li data-i18n="releaseFastInterpGlPort8Details">fastinterp-r25 rendered the game picture for the first time, but iOS killed the tab within seconds under memory pressure. The self-built core (fastinterp-r26) trims its footprint: stream-buffer staging is now an uninitialized allocation touched only where chunks are written (the value-initialized vectors touched all 30 MiB), stream buffer sizes are halved (vertex 8 MiB, uniform 4 MiB, index 1 MiB), and the unused texture buffers shrink to 4 KiB. Earlier GL port entries were also renamed from "round" to "stage" for consistency.</li></ul>
+    </article>
     <article class="release" aria-labelledby="release-fastinterp-gl-port-7">
-      <div class="release-meta"><span>2.24.23</span><time datetime="2026-12-05">2026-12-05</time><span class="release-latest" data-i18n="latestRelease">Latest</span></div>
-      <h2 id="release-fastinterp-gl-port-7" data-i18n="releaseFastInterpGlPort7Title">Fix blit varying name mismatch (GL port, round 7)</h2>
+      <div class="release-meta"><span>2.24.23</span><time datetime="2026-12-05">2026-12-05</time></div>
+      <h2 id="release-fastinterp-gl-port-7" data-i18n="releaseFastInterpGlPort7Title">Fix blit varying name mismatch (GL port, stage 7)</h2>
       <ul><li data-i18n="releaseFastInterpGlPort7Details">In fastinterp-r24 every blit shader compiled but all of them failed to link, and construction then died with a bare-number error (an uncaught C++ exception). The link failures were a varying name mismatch desktop GLSL hides by matching layout locations: the fullscreen-triangle vertex shader outputs "texcoord" while the blit fragment shaders input "tex_coord", and ES 3.00 matches varyings by name. The self-built core (fastinterp-r25) renames the identifier in its shader rewrite, returns a fixed texture-buffer size instead of querying a constant WebGL2 does not have (the uninitialized result is the suspected exception source), and beacons any future uncaught exception's message.</li></ul>
     </article>
     <article class="release" aria-labelledby="release-fastinterp-gl-port-6">
       <div class="release-meta"><span>2.24.22</span><time datetime="2026-12-05">2026-12-05</time></div>
-      <h2 id="release-fastinterp-gl-port-6" data-i18n="releaseFastInterpGlPort6Title">Stage stream-buffer uploads through CPU memory (GL port, round 6)</h2>
+      <h2 id="release-fastinterp-gl-port-6" data-i18n="releaseFastInterpGlPort6Title">Stage stream-buffer uploads through CPU memory (GL port, stage 6)</h2>
       <ul><li data-i18n="releaseFastInterpGlPort6Details">The fastinterp-gl run of fastinterp-r23 ran the game with both screens present but gray: Emscripten rejects glMapBufferRange with MAP_UNSYNCHRONIZED, so every stream-buffer Map returned null and vertex/uniform/index uploads never reached the GPU. The self-built core (fastinterp-r24) stages stream buffers through CPU memory and uploads with glBufferSubData on Unmap. The shader rewrite also defines fma() as a multiply-add macro, since fma is GLSL ES 3.10 and both the fullscreen-triangle helper and the generated TEV combiner use it.</li></ul>
     </article>
     <article class="release" aria-labelledby="release-fastinterp-gl-port-5">
       <div class="release-meta"><span>2.24.21</span><time datetime="2026-12-05">2026-12-05</time></div>
-      <h2 id="release-fastinterp-gl-port-5" data-i18n="releaseFastInterpGlPort5Title">Guard ES 3.1+ GL entry points (GL port, round 5)</h2>
+      <h2 id="release-fastinterp-gl-port-5" data-i18n="releaseFastInterpGlPort5Title">Guard ES 3.1+ GL entry points (GL port, stage 5)</h2>
       <ul><li data-i18n="releaseFastInterpGlPort5Details">The fastinterp-gl run of fastinterp-r22 passed renderer construction, loaded the game and ran frames, then trapped in OpenGLState::Apply on glBindImageTexture when the game set shadow texture state; the shader-failure beacons also showed the fullscreen-triangle helper vertex shader failing on its gl_PerVertex redeclaration. The self-built core (fastinterp-r23) strips gl_PerVertex blocks in its shader rewrite, skips glBindImageTexture, rebases indices instead of using base-vertex draws, and guards the remaining ES 3.1+/desktop-only entry points in the texture paths (copies, clears and downloads are skipped for now, so some texture content may be stale). Shader failure beacons now carry the shader name.</li></ul>
     </article>
     <article class="release" aria-labelledby="release-fastinterp-gl-port-4">
       <div class="release-meta"><span>2.24.20</span><time datetime="2026-12-05">2026-12-05</time></div>
-      <h2 id="release-fastinterp-gl-port-4" data-i18n="releaseFastInterpGlPort4Title">Fix WebGL2 shader-source issues (GL port, round 4)</h2>
+      <h2 id="release-fastinterp-gl-port-4" data-i18n="releaseFastInterpGlPort4Title">Fix WebGL2 shader-source issues (GL port, stage 4)</h2>
       <ul><li data-i18n="releaseFastInterpGlPort4Details">The fastinterp-gl run of fastinterp-r21 got past surface allocation and died in InitOpenGLObjects: the present program failed to compile, leaving attrib_position at -1 for glVertexAttribPointer. GLSL ES 3.00 forbids layout(location) on varyings and has no default fragment precision, both of which the helper shaders rely on, and the generated fragment shader declares default precisions for samplerBuffer/uimage2D. The self-built core (fastinterp-r22) strips varying locations in its shader rewrite, retargets those precision lines, and adds default fragment precisions; shader compile/link failures now also beacon into the diagnostics export.</li></ul>
     </article>
     <article class="release" aria-labelledby="release-fastinterp-gl-port-3">
       <div class="release-meta"><span>2.24.19</span><time datetime="2026-12-05">2026-12-05</time></div>
-      <h2 id="release-fastinterp-gl-port-3" data-i18n="releaseFastInterpGlPort3Title">Skip glObjectLabel on WebGL2 (GL port, round 3)</h2>
+      <h2 id="release-fastinterp-gl-port-3" data-i18n="releaseFastInterpGlPort3Title">Skip glObjectLabel on WebGL2 (GL port, stage 3)</h2>
       <ul><li data-i18n="releaseFastInterpGlPort3Details">The fastinterp-gl run of fastinterp-r20 trapped at the same place as before. Matching the device stack trace against locally built objects identified the trapping function as OpenGL::Surface's constructor: MakeHandle labels every allocated texture with glObjectLabel (KHR_debug) when a debug name is present, and WebGL2 does not provide that entry point, so its loaded function pointer is invalid. The self-built core (fastinterp-r21) skips the debug label on Emscripten.</li></ul>
     </article>
     <article class="release" aria-labelledby="release-fastinterp-gl-port-2">
       <div class="release-meta"><span>2.24.18</span><time datetime="2026-12-05">2026-12-05</time></div>
-      <h2 id="release-fastinterp-gl-port-2" data-i18n="releaseFastInterpGlPort2Title">Remove ES 3.1-only GL calls from the WebGL2 path (GL port, round 2)</h2>
+      <h2 id="release-fastinterp-gl-port-2" data-i18n="releaseFastInterpGlPort2Title">Remove ES 3.1-only GL calls from the WebGL2 path (GL port, stage 2)</h2>
       <ul><li data-i18n="releaseFastInterpGlPort2Details">The first fastinterp-gl run of fastinterp-r19 trapped inside OpenGL renderer construction (call_indirect signature mismatch): the rasterizer constructor enables sample shading and the texture blit helper sets uniforms with glProgramUniform, both OpenGL ES 3.1 entry points that do not exist in WebGL2, so their loaded function pointers are invalid. The self-built core (fastinterp-r20) skips sample shading on Emscripten, sets blit uniforms by binding the program and using glUniform, and the shader rewrite now also strips layout(location) qualifiers from uniform declarations (an ES 3.10 feature the helper shaders use).</li></ul>
     </article>
     <article class="release" aria-labelledby="release-fastinterp-gl-port">
       <div class="release-meta"><span>2.24.17</span><time datetime="2026-12-05">2026-12-05</time></div>
-      <h2 id="release-fastinterp-gl-port" data-i18n="releaseFastInterpGlPortTitle">Port the self-built core's OpenGL renderer to WebGL2 (stage 1)</h2>
+      <h2 id="release-fastinterp-gl-port" data-i18n="releaseFastInterpGlPortTitle">Port the self-built core's OpenGL renderer to WebGL2 (GL port, stage 1)</h2>
       <ul><li data-i18n="releaseFastInterpGlPortDetails">The self-built core (fastinterp-r19) rewrites its generated shaders for GLSL ES 3.00 at load time: the ES 3.20 version header and layout binding qualifiers are removed, bindings are assigned from the API side after linking, the PICA lookup tables move from texture buffers to regular 2D textures with staged uploads, geometry shaders are bypassed, and the mouse tracker's attribute setup is guarded. This is the first stage of making the OpenGL renderer work in WebGL2, and the fastinterp-gl condition now tests it.</li></ul>
     </article>
     <article class="release" aria-labelledby="release-fastinterp-gl-option">
