@@ -9,10 +9,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Share+Tech+Mono&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/vault-theme.css?v=2.24.19">
-  <link rel="stylesheet" href="/assets/css/style.css?v=2.24.19">
-  <script src="/assets/js/i18n.js?v=2.24.19" defer></script>
-  <script src="/assets/js/changelog.js?v=2.24.19" defer></script>
+  <link rel="stylesheet" href="/assets/css/vault-theme.css?v=2.24.20">
+  <link rel="stylesheet" href="/assets/css/style.css?v=2.24.20">
+  <script src="/assets/js/i18n.js?v=2.24.20" defer></script>
+  <script src="/assets/js/changelog.js?v=2.24.20" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -34,8 +34,13 @@
     <h1 data-i18n="changelog">Changelog</h1>
     <p class="changelog-intro" data-i18n="changelogIntro">Changes to Retro Vault. These version numbers belong to this site, not EmulatorJS.</p>
 
+    <article class="release" aria-labelledby="release-fastinterp-gl-port-4">
+      <div class="release-meta"><span>2.24.20</span><time datetime="2026-12-05">2026-12-05</time><span class="release-latest" data-i18n="latestRelease">Latest</span></div>
+      <h2 id="release-fastinterp-gl-port-4" data-i18n="releaseFastInterpGlPort4Title">Fix WebGL2 shader-source issues (GL port, round 4)</h2>
+      <ul><li data-i18n="releaseFastInterpGlPort4Details">The fastinterp-gl run of fastinterp-r21 got past surface allocation and died in InitOpenGLObjects: the present program failed to compile, leaving attrib_position at -1 for glVertexAttribPointer. GLSL ES 3.00 forbids layout(location) on varyings and has no default fragment precision, both of which the helper shaders rely on, and the generated fragment shader declares default precisions for samplerBuffer/uimage2D. The self-built core (fastinterp-r22) strips varying locations in its shader rewrite, retargets those precision lines, and adds default fragment precisions; shader compile/link failures now also beacon into the diagnostics export.</li></ul>
+    </article>
     <article class="release" aria-labelledby="release-fastinterp-gl-port-3">
-      <div class="release-meta"><span>2.24.19</span><time datetime="2026-12-05">2026-12-05</time><span class="release-latest" data-i18n="latestRelease">Latest</span></div>
+      <div class="release-meta"><span>2.24.19</span><time datetime="2026-12-05">2026-12-05</time></div>
       <h2 id="release-fastinterp-gl-port-3" data-i18n="releaseFastInterpGlPort3Title">Skip glObjectLabel on WebGL2 (GL port, round 3)</h2>
       <ul><li data-i18n="releaseFastInterpGlPort3Details">The fastinterp-gl run of fastinterp-r20 trapped at the same place as before. Matching the device stack trace against locally built objects identified the trapping function as OpenGL::Surface's constructor: MakeHandle labels every allocated texture with glObjectLabel (KHR_debug) when a debug name is present, and WebGL2 does not provide that entry point, so its loaded function pointer is invalid. The self-built core (fastinterp-r21) skips the debug label on Emscripten.</li></ul>
     </article>
