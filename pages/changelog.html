@@ -9,10 +9,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Share+Tech+Mono&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/vault-theme.css?v=2.24.22">
-  <link rel="stylesheet" href="/assets/css/style.css?v=2.24.22">
-  <script src="/assets/js/i18n.js?v=2.24.22" defer></script>
-  <script src="/assets/js/changelog.js?v=2.24.22" defer></script>
+  <link rel="stylesheet" href="/assets/css/vault-theme.css?v=2.24.23">
+  <link rel="stylesheet" href="/assets/css/style.css?v=2.24.23">
+  <script src="/assets/js/i18n.js?v=2.24.23" defer></script>
+  <script src="/assets/js/changelog.js?v=2.24.23" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -34,8 +34,13 @@
     <h1 data-i18n="changelog">Changelog</h1>
     <p class="changelog-intro" data-i18n="changelogIntro">Changes to Retro Vault. These version numbers belong to this site, not EmulatorJS.</p>
 
+    <article class="release" aria-labelledby="release-fastinterp-gl-port-7">
+      <div class="release-meta"><span>2.24.23</span><time datetime="2026-12-05">2026-12-05</time><span class="release-latest" data-i18n="latestRelease">Latest</span></div>
+      <h2 id="release-fastinterp-gl-port-7" data-i18n="releaseFastInterpGlPort7Title">Fix blit varying name mismatch (GL port, round 7)</h2>
+      <ul><li data-i18n="releaseFastInterpGlPort7Details">In fastinterp-r24 every blit shader compiled but all of them failed to link, and construction then died with a bare-number error (an uncaught C++ exception). The link failures were a varying name mismatch desktop GLSL hides by matching layout locations: the fullscreen-triangle vertex shader outputs "texcoord" while the blit fragment shaders input "tex_coord", and ES 3.00 matches varyings by name. The self-built core (fastinterp-r25) renames the identifier in its shader rewrite, returns a fixed texture-buffer size instead of querying a constant WebGL2 does not have (the uninitialized result is the suspected exception source), and beacons any future uncaught exception's message.</li></ul>
+    </article>
     <article class="release" aria-labelledby="release-fastinterp-gl-port-6">
-      <div class="release-meta"><span>2.24.22</span><time datetime="2026-12-05">2026-12-05</time><span class="release-latest" data-i18n="latestRelease">Latest</span></div>
+      <div class="release-meta"><span>2.24.22</span><time datetime="2026-12-05">2026-12-05</time></div>
       <h2 id="release-fastinterp-gl-port-6" data-i18n="releaseFastInterpGlPort6Title">Stage stream-buffer uploads through CPU memory (GL port, round 6)</h2>
       <ul><li data-i18n="releaseFastInterpGlPort6Details">The fastinterp-gl run of fastinterp-r23 ran the game with both screens present but gray: Emscripten rejects glMapBufferRange with MAP_UNSYNCHRONIZED, so every stream-buffer Map returned null and vertex/uniform/index uploads never reached the GPU. The self-built core (fastinterp-r24) stages stream buffers through CPU memory and uploads with glBufferSubData on Unmap. The shader rewrite also defines fma() as a multiply-add macro, since fma is GLSL ES 3.10 and both the fullscreen-triangle helper and the generated TEV combiner use it.</li></ul>
     </article>
