@@ -9,10 +9,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Share+Tech+Mono&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/vault-theme.css?v=2.24.28">
-  <link rel="stylesheet" href="/assets/css/style.css?v=2.24.28">
-  <script src="/assets/js/i18n.js?v=2.24.28" defer></script>
-  <script src="/assets/js/changelog.js?v=2.24.28" defer></script>
+  <link rel="stylesheet" href="/assets/css/vault-theme.css?v=2.24.29">
+  <link rel="stylesheet" href="/assets/css/style.css?v=2.24.29">
+  <script src="/assets/js/i18n.js?v=2.24.29" defer></script>
+  <script src="/assets/js/changelog.js?v=2.24.29" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -34,8 +34,13 @@
     <h1 data-i18n="changelog">Changelog</h1>
     <p class="changelog-intro" data-i18n="changelogIntro">Changes to Retro Vault. These version numbers belong to this site, not EmulatorJS.</p>
 
+    <article class="release" aria-labelledby="release-diagnostics-fps">
+      <div class="release-meta"><span>2.24.29</span><time datetime="2026-12-06">2026-12-06</time><span class="release-latest" data-i18n="latestRelease">Latest</span></div>
+      <h2 id="release-diagnostics-fps" data-i18n="releaseDiagnosticsFpsTitle">Record FPS in diagnostics</h2>
+      <ul><li data-i18n="releaseDiagnosticsFpsDetails">Diagnostics now sample the presented frame rate (counted from animation frames, which the main-thread core starves at the game rate) every interval and keep the recent history as fpsSamples, so exports show how FPS moved through a run.</li></ul>
+    </article>
     <article class="release" aria-labelledby="release-fastinterp-gl-nomul">
-      <div class="release-meta"><span>2.24.28</span><time datetime="2026-12-06">2026-12-06</time><span class="release-latest" data-i18n="latestRelease">Latest</span></div>
+      <div class="release-meta"><span>2.24.28</span><time datetime="2026-12-06">2026-12-06</time></div>
       <h2 id="release-fastinterp-gl-nomul" data-i18n="releaseFastInterpGlNomulTitle">Add accurate-multiplication-off test condition</h2>
       <ul><li data-i18n="releaseFastInterpGlNomulDetails">CPU clock 50% lifted the intro to 45-59 FPS and improved the audio, confirming the emulated CPU is the main bottleneck. A new condition combines CPU clock 50% with accurate shader multiplication off to cut fragment-shader cost on top.</li></ul>
     </article>

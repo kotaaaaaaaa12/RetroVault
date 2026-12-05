@@ -44,6 +44,9 @@ let displayedMessage = null;
 let localeObjectUrl = "";
 let diagnosticTimer = null;
 let diagnostics = null;
+let fpsFrameCount = 0;
+let fpsWindowStartedAtMs = 0;
+let fpsRafId = null;
 let cleanupPromise = null;
 let lastReportedError = "";
 let pausedForVisibility = false;
@@ -199,6 +202,20 @@ function sampleDiagnostics(phase) {
     diagnostics.wasmHeapBytes = bytes;
     diagnostics.peakWasmHeapBytes = Math.max(diagnostics.peakWasmHeapBytes || 0, bytes);
   }
+  // Approximate presented FPS by counting animation frames: the core
+  // runs on the main thread, so a slow game starves rAF at the same
+  // rate. Sampled over each diagnostics interval once the game runs.
+  const fpsNowMs = Date.now();
+  if (fpsWindowStartedAtMs > 0 && fpsNowMs - fpsWindowStartedAtMs >= 1000) {
+    if (diagnostics.gameStartedAtMs !== null) {
+      const fps = Math.round(fpsFrameCount * 10000 / (fpsNowMs - fpsWindowStartedAtMs)) / 10;
+      diagnostics.fpsSamples = [...(diagnostics.fpsSamples || []),
+        { elapsedMs: fpsNowMs - diagnostics.gameStartedAtMs, fps }].slice(-180);
+      diagnostics.fps = fps;
+    }
+    fpsFrameCount = 0;
+    fpsWindowStartedAtMs = fpsNowMs;
+  }
   if (phase) diagnostics.phase = phase;
   diagnostics.lastSampleAt = new Date().toISOString();
   diagnostics.elapsedSeconds = Math.round((Date.now() - diagnostics.startedAtMs) / 1000);
@@ -244,7 +261,7 @@ function recordActivity(action, detail = {}) {
 function beginDiagnostics(game, threads, version = game.ejsVersion || DEFAULT_EJS_VERSION) {
   diagnostics = {
     schemaVersion: 1,
-    appVersion: "2.24.28",
+    appVersion: "2.24.29",
     emulatorVersion: version,
     dataPath: resolveDataPath(game),
     game: { id: game.id, title: game.title, core: game.core },
@@ -270,6 +287,14 @@ function beginDiagnostics(game, threads, version = game.ejsVersion || DEFAULT_EJ
   sampleDiagnostics();
   installConsoleDiagnostics();
   diagnosticTimer = setInterval(() => sampleDiagnostics(), threeDsTest ? 2000 : 10000);
+  fpsFrameCount = 0;
+  fpsWindowStartedAtMs = Date.now();
+  if (fpsRafId !== null && typeof cancelAnimationFrame === "function") cancelAnimationFrame(fpsRafId);
+  fpsRafId = null;
+  if (typeof requestAnimationFrame === "function") {
+    const countFrame = () => { fpsFrameCount += 1; fpsRafId = requestAnimationFrame(countFrame); };
+    fpsRafId = requestAnimationFrame(countFrame);
+  }
 }
 
 function reportPlayerError(key, values = {}, context = {}) {
@@ -909,6 +934,8 @@ function shutdownPlayer(reason = "close") {
   pausedForVisibility = false;
   if (diagnosticTimer !== null) clearInterval(diagnosticTimer);
   diagnosticTimer = null;
+  if (fpsRafId !== null && typeof cancelAnimationFrame === "function") cancelAnimationFrame(fpsRafId);
+  fpsRafId = null;
   errorObserver.disconnect();
   sampleDiagnostics("closing");
   recordActivity("player-close-request");
