@@ -39,7 +39,7 @@
   // Versioned path: EmulatorJS and the browser cache core packages by URL,
   // so each self-built core revision gets its own directory (r8, r9, ...)
   // to guarantee a stale cached core is never reused.
-  const fastinterpDataPath = '/assets/ejs/fastinterp-r27/data/';
+  const fastinterpDataPath = '/assets/ejs/fastinterp-r28/data/';
   const profiles = Object.freeze({
     baseline,
     'shader-cache-off': Object.freeze({ ...baseline, citra_use_hw_shader_cache: 'disabled' }),

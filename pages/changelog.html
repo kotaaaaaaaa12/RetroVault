@@ -9,10 +9,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Share+Tech+Mono&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/vault-theme.css?v=2.24.25">
-  <link rel="stylesheet" href="/assets/css/style.css?v=2.24.25">
-  <script src="/assets/js/i18n.js?v=2.24.25" defer></script>
-  <script src="/assets/js/changelog.js?v=2.24.25" defer></script>
+  <link rel="stylesheet" href="/assets/css/vault-theme.css?v=2.24.26">
+  <link rel="stylesheet" href="/assets/css/style.css?v=2.24.26">
+  <script src="/assets/js/i18n.js?v=2.24.26" defer></script>
+  <script src="/assets/js/changelog.js?v=2.24.26" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -34,8 +34,13 @@
     <h1 data-i18n="changelog">Changelog</h1>
     <p class="changelog-intro" data-i18n="changelogIntro">Changes to Retro Vault. These version numbers belong to this site, not EmulatorJS.</p>
 
+    <article class="release" aria-labelledby="release-fastinterp-gl-port-10">
+      <div class="release-meta"><span>2.24.26</span><time datetime="2026-12-06">2026-12-06</time><span class="release-latest" data-i18n="latestRelease">Latest</span></div>
+      <h2 id="release-fastinterp-gl-port-10" data-i18n="releaseFastInterpGlPort10Title">Cache blit uniform locations (GL port, stage 10)</h2>
+      <ul><li data-i18n="releaseFastInterpGlPort10Details">fastinterp-r27 removed the triangular garbage but FPS fell back to about 15 in the same intro: blit-helper uniforms were resolved by name on every blit, with a location lookup, a current-program query and two program switches per uniform. The self-built core (fastinterp-r28) caches the locations per program and skips a set entirely when the value is unchanged, which is the common case for the same surface every frame.</li></ul>
+    </article>
     <article class="release" aria-labelledby="release-fastinterp-gl-port-9">
-      <div class="release-meta"><span>2.24.25</span><time datetime="2026-12-05">2026-12-05</time><span class="release-latest" data-i18n="latestRelease">Latest</span></div>
+      <div class="release-meta"><span>2.24.25</span><time datetime="2026-12-05">2026-12-05</time></div>
       <h2 id="release-fastinterp-gl-port-9" data-i18n="releaseFastInterpGlPort9Title">Fix double draw in indexed rendering (GL port, stage 9)</h2>
       <ul><li data-i18n="releaseFastInterpGlPort9Details">fastinterp-r26 ran Youkai Watch at about 30 FPS for over a minute, but with triangular garbage over the picture: the stage-5 indexed-draw change had eaten the draw branch's else, so every indexed draw also issued a non-indexed draw over the same vertex buffer. The self-built core (fastinterp-r27) restores the branch and sets blit-helper uniforms by name instead of literal locations, which the shader rewrite no longer guarantees.</li></ul>
     </article>
