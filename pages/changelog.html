@@ -9,10 +9,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Share+Tech+Mono&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/vault-theme.css?v=2.24.33">
-  <link rel="stylesheet" href="/assets/css/style.css?v=2.24.33">
-  <script src="/assets/js/i18n.js?v=2.24.33" defer></script>
-  <script src="/assets/js/changelog.js?v=2.24.33" defer></script>
+  <link rel="stylesheet" href="/assets/css/vault-theme.css?v=2.24.34">
+  <link rel="stylesheet" href="/assets/css/style.css?v=2.24.34">
+  <script src="/assets/js/i18n.js?v=2.24.34" defer></script>
+  <script src="/assets/js/changelog.js?v=2.24.34" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -34,8 +34,13 @@
     <h1 data-i18n="changelog">Changelog</h1>
     <p class="changelog-intro" data-i18n="changelogIntro">Changes to Retro Vault. These version numbers belong to this site, not EmulatorJS.</p>
 
+    <article class="release" aria-labelledby="release-fastinterp-gl-port-15">
+      <div class="release-meta"><span>2.24.34</span><time datetime="2026-12-06">2026-12-06</time><span class="release-latest" data-i18n="latestRelease">Latest</span></div>
+      <h2 id="release-fastinterp-gl-port-15" data-i18n="releaseFastInterpGlPort15Title">Measure frontend frame gap (GL port, stage 15)</h2>
+      <ul><li data-i18n="releaseFastInterpGlPort15Details">Stage 14 timings: the emulation loop takes 2.9-8.4 ms per frame and uploads, draws and presenting are near zero, so the core fits a 60 FPS budget and the missing time is outside it. The self-built core (fastinterp-r33) adds a PERF3 beacon with the retro_run period and body time; their difference is time the frontend spends between core calls.</li></ul>
+    </article>
     <article class="release" aria-labelledby="release-fastinterp-gl-port-14">
-      <div class="release-meta"><span>2.24.33</span><time datetime="2026-12-06">2026-12-06</time><span class="release-latest" data-i18n="latestRelease">Latest</span></div>
+      <div class="release-meta"><span>2.24.33</span><time datetime="2026-12-06">2026-12-06</time></div>
       <h2 id="release-fastinterp-gl-port-14" data-i18n="releaseFastInterpGlPort14Title">Measure frame time split (GL port, stage 14)</h2>
       <ul><li data-i18n="releaseFastInterpGlPort14Details">Downloads also stayed at zero, so every GL operation counter is near zero while the game still slows down. The self-built core (fastinterp-r32) adds a PERF2 beacon with wall time per frame for the emulation loop, surface uploads, rasterizer draws and presenting, to find where the frame time actually goes.</li></ul>
     </article>
