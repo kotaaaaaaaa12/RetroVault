@@ -9,10 +9,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Share+Tech+Mono&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/vault-theme.css?v=2.24.38">
-  <link rel="stylesheet" href="/assets/css/style.css?v=2.24.38">
-  <script src="/assets/js/i18n.js?v=2.24.38" defer></script>
-  <script src="/assets/js/changelog.js?v=2.24.38" defer></script>
+  <link rel="stylesheet" href="/assets/css/vault-theme.css?v=2.24.39">
+  <link rel="stylesheet" href="/assets/css/style.css?v=2.24.39">
+  <script src="/assets/js/i18n.js?v=2.24.39" defer></script>
+  <script src="/assets/js/changelog.js?v=2.24.39" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -34,8 +34,13 @@
     <h1 data-i18n="changelog">Changelog</h1>
     <p class="changelog-intro" data-i18n="changelogIntro">Changes to Retro Vault. These version numbers belong to this site, not EmulatorJS.</p>
 
+    <article class="release" aria-labelledby="release-fastinterp-gl-port-17">
+      <div class="release-meta"><span>2.24.39</span><time datetime="2026-12-06">2026-12-06</time><span class="release-latest" data-i18n="latestRelease">Latest</span></div>
+      <h2 id="release-fastinterp-gl-port-17" data-i18n="releaseFastInterpGlPort17Title">Drop audio to test sync waits (GL port, stage 17)</h2>
+      <ul><li data-i18n="releaseFastInterpGlPort17Details">The period histogram is bimodal: about half the frames are fast and the rest stall for 25-80 ms or more, which is not steady pacing. The self-built core (fastinterp-r35) drops all audio samples before the frontend, so this build is silent; if the stalls disappear, frontend audio-sync waits are the cause.</li></ul>
+    </article>
     <article class="release" aria-labelledby="release-fastinterp-gl-port-16">
-      <div class="release-meta"><span>2.24.38</span><time datetime="2026-12-06">2026-12-06</time><span class="release-latest" data-i18n="latestRelease">Latest</span></div>
+      <div class="release-meta"><span>2.24.38</span><time datetime="2026-12-06">2026-12-06</time></div>
       <h2 id="release-fastinterp-gl-port-16" data-i18n="releaseFastInterpGlPort16Title">Histogram frame periods (GL port, stage 16)</h2>
       <ul><li data-i18n="releaseFastInterpGlPort16Details">Presenting, canvas size and VSync are all ruled out: the frame period stays about 19 ms early and 35-39 ms later while the core body is 2-5 ms. The self-built core (fastinterp-r34) adds a PERF4 histogram of frame periods per 300 frames to tell steady pacing apart from periodic stalls.</li></ul>
     </article>
