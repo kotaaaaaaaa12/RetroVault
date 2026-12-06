@@ -9,10 +9,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Share+Tech+Mono&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/vault-theme.css?v=2.24.36">
-  <link rel="stylesheet" href="/assets/css/style.css?v=2.24.36">
-  <script src="/assets/js/i18n.js?v=2.24.36" defer></script>
-  <script src="/assets/js/changelog.js?v=2.24.36" defer></script>
+  <link rel="stylesheet" href="/assets/css/vault-theme.css?v=2.24.37">
+  <link rel="stylesheet" href="/assets/css/style.css?v=2.24.37">
+  <script src="/assets/js/i18n.js?v=2.24.37" defer></script>
+  <script src="/assets/js/changelog.js?v=2.24.37" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -34,8 +34,13 @@
     <h1 data-i18n="changelog">Changelog</h1>
     <p class="changelog-intro" data-i18n="changelogIntro">Changes to Retro Vault. These version numbers belong to this site, not EmulatorJS.</p>
 
+    <article class="release" aria-labelledby="release-novsync">
+      <div class="release-meta"><span>2.24.37</span><time datetime="2026-12-06">2026-12-06</time><span class="release-latest" data-i18n="latestRelease">Latest</span></div>
+      <h2 id="release-novsync" data-i18n="releaseNovsyncTitle">Add a VSync-off test condition</h2>
+      <ul><li data-i18n="releaseNovsyncDetails">Quarter-resolution canvas changed nothing, so presenting is not the bottleneck either. A new 3DS test condition runs the GL core at CPU clock 25% with frontend VSync disabled through the EmulatorJS setVSync hook, to check whether frame pacing waits are the missing 13-37 ms per frame. No core change.</li></ul>
+    </article>
     <article class="release" aria-labelledby="release-quarter-canvas">
-      <div class="release-meta"><span>2.24.36</span><time datetime="2026-12-06">2026-12-06</time><span class="release-latest" data-i18n="latestRelease">Latest</span></div>
+      <div class="release-meta"><span>2.24.36</span><time datetime="2026-12-06">2026-12-06</time></div>
       <h2 id="release-quarter-canvas" data-i18n="releaseQuarterCanvasTitle">Fix the canvas test to quarter resolution</h2>
       <ul><li data-i18n="releaseQuarterCanvasDetails">The half-size canvas run was inconclusive: EmulatorJS sizes the drawing buffer from client size times devicePixelRatio, so the buffer stayed 2072x1160 and only the CSS box shrank. The test condition now also forces devicePixelRatio to 1, making the buffer 1036x580 (a quarter of the pixels), and the heap reaches about 1.16 GB within 10 seconds of loading and stays there. No core change.</li></ul>
     </article>

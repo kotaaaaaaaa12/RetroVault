@@ -261,7 +261,7 @@ function recordActivity(action, detail = {}) {
 function beginDiagnostics(game, threads, version = game.ejsVersion || DEFAULT_EJS_VERSION) {
   diagnostics = {
     schemaVersion: 1,
-    appVersion: "2.24.36",
+    appVersion: "2.24.37",
     emulatorVersion: version,
     dataPath: resolveDataPath(game),
     game: { id: game.id, title: game.title, core: game.core },
@@ -688,6 +688,16 @@ function startEmulator(game, gameUrl, requestedThreads) {
     try {
       Object.defineProperty(window, "devicePixelRatio", { configurable: true, get: () => 1 });
     } catch {}
+  }
+  if (threeDsTest?.vsyncOff) {
+    const vsyncTimer = window.setInterval(() => {
+      const setVSync = window.EJS_emulator?.functions?.setVSync;
+      if (typeof setVSync === "function") {
+        try { setVSync(0); } catch {}
+        window.clearInterval(vsyncTimer);
+      }
+    }, 500);
+    window.setTimeout(() => window.clearInterval(vsyncTimer), 60000);
   }
   window.EJS_player = "#game";
   window.EJS_gameID = game.id;
