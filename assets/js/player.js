@@ -261,7 +261,7 @@ function recordActivity(action, detail = {}) {
 function beginDiagnostics(game, threads, version = game.ejsVersion || DEFAULT_EJS_VERSION) {
   diagnostics = {
     schemaVersion: 1,
-    appVersion: "2.24.35",
+    appVersion: "2.24.36",
     emulatorVersion: version,
     dataPath: resolveDataPath(game),
     game: { id: game.id, title: game.title, core: game.core },
@@ -682,6 +682,12 @@ function startEmulator(game, gameUrl, requestedThreads) {
       gameElement.style.width = `${threeDsTest.canvasScale * 100}%`;
       gameElement.style.height = `${threeDsTest.canvasScale * 100}%`;
     }
+    // EmulatorJS sizes the drawing buffer from client size x devicePixelRatio,
+    // so shrinking CSS alone leaves the buffer full-size. Force DPR 1 so the
+    // buffer actually shrinks (half CSS x DPR 1 = quarter of the pixels).
+    try {
+      Object.defineProperty(window, "devicePixelRatio", { configurable: true, get: () => 1 });
+    } catch {}
   }
   window.EJS_player = "#game";
   window.EJS_gameID = game.id;
