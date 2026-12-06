@@ -9,10 +9,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Share+Tech+Mono&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/vault-theme.css?v=2.24.30">
-  <link rel="stylesheet" href="/assets/css/style.css?v=2.24.30">
-  <script src="/assets/js/i18n.js?v=2.24.30" defer></script>
-  <script src="/assets/js/changelog.js?v=2.24.30" defer></script>
+  <link rel="stylesheet" href="/assets/css/vault-theme.css?v=2.24.31">
+  <link rel="stylesheet" href="/assets/css/style.css?v=2.24.31">
+  <script src="/assets/js/i18n.js?v=2.24.31" defer></script>
+  <script src="/assets/js/changelog.js?v=2.24.31" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -34,8 +34,13 @@
     <h1 data-i18n="changelog">Changelog</h1>
     <p class="changelog-intro" data-i18n="changelogIntro">Changes to Retro Vault. These version numbers belong to this site, not EmulatorJS.</p>
 
+    <article class="release" aria-labelledby="release-fastinterp-gl-port-12">
+      <div class="release-meta"><span>2.24.31</span><time datetime="2026-12-06">2026-12-06</time><span class="release-latest" data-i18n="latestRelease">Latest</span></div>
+      <h2 id="release-fastinterp-gl-port-12" data-i18n="releaseFastInterpGlPort12Title">Copy textures via FBO blit (GL port, stage 12)</h2>
+      <ul><li data-i18n="releaseFastInterpGlPort12Details">Stage 11 counters showed texture uploads of 273-819 KB per frame while draw calls were near zero. Texture copies were still skipped on the WebGL2 port (no glCopyImageSubData), leaving copied surfaces stale so the cache re-uploaded them from the CPU every frame. The self-built core (fastinterp-r30) copies textures through an FBO blit instead.</li></ul>
+    </article>
     <article class="release" aria-labelledby="release-fastinterp-gl-port-11">
-      <div class="release-meta"><span>2.24.30</span><time datetime="2026-12-06">2026-12-06</time><span class="release-latest" data-i18n="latestRelease">Latest</span></div>
+      <div class="release-meta"><span>2.24.30</span><time datetime="2026-12-06">2026-12-06</time></div>
       <h2 id="release-fastinterp-gl-port-11" data-i18n="releaseFastInterpGlPort11Title">Add GL perf counters (GL port, stage 11)</h2>
       <ul><li data-i18n="releaseFastInterpGlPort11Details">Every CPU-clock condition page-reloaded after about 150 seconds at about 1.1 GB heap, and the diary selection screen fell to about 11 FPS at every clock. The self-built core (fastinterp-r29) beacons per-frame averages of draw calls, blits, stream/texture upload bytes and linked programs into the diagnostics export every 300 frames to attribute the slow scene.</li></ul>
     </article>
