@@ -9,10 +9,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Share+Tech+Mono&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/vault-theme.css?v=2.24.32">
-  <link rel="stylesheet" href="/assets/css/style.css?v=2.24.32">
-  <script src="/assets/js/i18n.js?v=2.24.32" defer></script>
-  <script src="/assets/js/changelog.js?v=2.24.32" defer></script>
+  <link rel="stylesheet" href="/assets/css/vault-theme.css?v=2.24.33">
+  <link rel="stylesheet" href="/assets/css/style.css?v=2.24.33">
+  <script src="/assets/js/i18n.js?v=2.24.33" defer></script>
+  <script src="/assets/js/changelog.js?v=2.24.33" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -34,8 +34,13 @@
     <h1 data-i18n="changelog">Changelog</h1>
     <p class="changelog-intro" data-i18n="changelogIntro">Changes to Retro Vault. These version numbers belong to this site, not EmulatorJS.</p>
 
+    <article class="release" aria-labelledby="release-fastinterp-gl-port-14">
+      <div class="release-meta"><span>2.24.33</span><time datetime="2026-12-06">2026-12-06</time><span class="release-latest" data-i18n="latestRelease">Latest</span></div>
+      <h2 id="release-fastinterp-gl-port-14" data-i18n="releaseFastInterpGlPort14Title">Measure frame time split (GL port, stage 14)</h2>
+      <ul><li data-i18n="releaseFastInterpGlPort14Details">Downloads also stayed at zero, so every GL operation counter is near zero while the game still slows down. The self-built core (fastinterp-r32) adds a PERF2 beacon with wall time per frame for the emulation loop, surface uploads, rasterizer draws and presenting, to find where the frame time actually goes.</li></ul>
+    </article>
     <article class="release" aria-labelledby="release-fastinterp-gl-port-13">
-      <div class="release-meta"><span>2.24.32</span><time datetime="2026-12-06">2026-12-06</time><span class="release-latest" data-i18n="latestRelease">Latest</span></div>
+      <div class="release-meta"><span>2.24.32</span><time datetime="2026-12-06">2026-12-06</time></div>
       <h2 id="release-fastinterp-gl-port-13" data-i18n="releaseFastInterpGlPort13Title">Count surface downloads (GL port, stage 13)</h2>
       <ul><li data-i18n="releaseFastInterpGlPort13Details">The stage 12 run showed texture copies are never used by this game (counter stayed at zero), so the heavy uploads are genuine. The self-built core (fastinterp-r31) also counts surface downloads in the PERF beacon: downloads fall back to FBO glReadPixels, a pipeline stall per call, and are the next suspect for the diary scene slowdown.</li></ul>
     </article>
