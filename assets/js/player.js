@@ -261,7 +261,7 @@ function recordActivity(action, detail = {}) {
 function beginDiagnostics(game, threads, version = game.ejsVersion || DEFAULT_EJS_VERSION) {
   diagnostics = {
     schemaVersion: 1,
-    appVersion: "2.24.34",
+    appVersion: "2.24.35",
     emulatorVersion: version,
     dataPath: resolveDataPath(game),
     game: { id: game.id, title: game.title, core: game.core },
@@ -676,6 +676,13 @@ function startEmulator(game, gameUrl, requestedThreads) {
   if (!threeDsTest && typeof window.RetroSaveManager === "function") saveManager = new window.RetroSaveManager(game, recordActivity);
 
   // Keep the player configuration intentionally close to the official EmulatorJS demo.
+  if (threeDsTest?.canvasScale) {
+    const gameElement = document.querySelector("#game");
+    if (gameElement) {
+      gameElement.style.width = `${threeDsTest.canvasScale * 100}%`;
+      gameElement.style.height = `${threeDsTest.canvasScale * 100}%`;
+    }
+  }
   window.EJS_player = "#game";
   window.EJS_gameID = game.id;
   window.EJS_gameName = threeDsTest ? `Retro Vault 3DS Test ${game.id}` : game.saveName || game.title;
