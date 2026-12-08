@@ -45,6 +45,7 @@ let localeObjectUrl = "";
 let diagnosticTimer = null;
 let diagnostics = null;
 let fpsFrameCount = 0;
+let rafDeltas = [];
 let fpsWindowStartedAtMs = 0;
 let fpsRafId = null;
 let cleanupPromise = null;
@@ -202,9 +203,20 @@ function sampleDiagnostics(phase) {
     diagnostics.wasmHeapBytes = bytes;
     diagnostics.peakWasmHeapBytes = Math.max(diagnostics.peakWasmHeapBytes || 0, bytes);
   }
-  // Approximate presented FPS by counting animation frames: the core
-  // runs on the main thread, so a slow game starves rAF at the same
-  // rate. Sampled over each diagnostics interval once the game runs.
+  // Main-thread rAF period histogram (buckets <8, 8-17, 17-25, 25-40,
+  // 40-80, >80 ms) per diagnostics interval: the core runs in a
+  // worker, so comparing this with the core's PERF4 histogram tells
+  // whether stalls live on the main thread or in the worker.
+  if (rafDeltas.length > 0) {
+    const hist = [0, 0, 0, 0, 0, 0];
+    for (const ms of rafDeltas) hist[ms < 8 ? 0 : ms < 17 ? 1 : ms < 25 ? 2 : ms < 40 ? 3 : ms < 80 ? 4 : 5] += 1;
+    diagnostics.rafPeriodHist = [...(diagnostics.rafPeriodHist || []),
+      { elapsedMs: diagnostics.gameStartedAtMs === null ? null : Date.now() - diagnostics.gameStartedAtMs, hist }].slice(-90);
+    rafDeltas = [];
+  }
+  // Approximate presented FPS by counting animation frames on the
+  // main thread. Sampled over each diagnostics interval once the
+  // game runs.
   const fpsNowMs = Date.now();
   if (fpsWindowStartedAtMs > 0 && fpsNowMs - fpsWindowStartedAtMs >= 1000) {
     if (diagnostics.gameStartedAtMs !== null) {
@@ -261,7 +273,7 @@ function recordActivity(action, detail = {}) {
 function beginDiagnostics(game, threads, version = game.ejsVersion || DEFAULT_EJS_VERSION) {
   diagnostics = {
     schemaVersion: 1,
-    appVersion: "2.24.39",
+    appVersion: "2.24.40",
     emulatorVersion: version,
     dataPath: resolveDataPath(game),
     game: { id: game.id, title: game.title, core: game.core },
@@ -292,7 +304,14 @@ function beginDiagnostics(game, threads, version = game.ejsVersion || DEFAULT_EJ
   if (fpsRafId !== null && typeof cancelAnimationFrame === "function") cancelAnimationFrame(fpsRafId);
   fpsRafId = null;
   if (typeof requestAnimationFrame === "function") {
-    const countFrame = () => { fpsFrameCount += 1; fpsRafId = requestAnimationFrame(countFrame); };
+    let lastRafMs = 0;
+    const countFrame = () => {
+      const nowMs = performance.now();
+      if (lastRafMs > 0) rafDeltas.push(Math.round((nowMs - lastRafMs) * 10) / 10);
+      lastRafMs = nowMs;
+      fpsFrameCount += 1;
+      fpsRafId = requestAnimationFrame(countFrame);
+    };
     fpsRafId = requestAnimationFrame(countFrame);
   }
 }
