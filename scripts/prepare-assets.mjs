@@ -55,5 +55,5 @@ async function walk(relative) {
 // ROMs, BIOS files, game databases, server code, and secrets are never copied.
 for (const folder of ['assets', 'pages', 'admin']) await walk(folder);
 await flushEncodedParts();
-for (const file of ['index.html', 'version.txt', '_headers']) await copy(file);
+for (const file of ['index.html', 'version.txt', '_headers', 'ads.txt']) await copy(file);
 console.log('Prepared public interface assets. ROM and BIOS directories are excluded.');
